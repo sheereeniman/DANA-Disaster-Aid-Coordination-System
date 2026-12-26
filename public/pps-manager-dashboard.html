@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPS Manager Dashboard | DANA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pps-manager.css">
+
+    <style>
+        .dashboard-centre-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .dashboard-centre-filter label {
+            font-weight: 600;
+            color: #24485a;
+        }
+
+        .dashboard-centre-filter select {
+            min-width: 240px;
+            padding: 11px 14px;
+            border: 1px solid #d5e5eb;
+            border-radius: 10px;
+            background: #fff;
+            color: #24485a;
+            font: inherit;
+        }
+
+        .dashboard-centre-filter small {
+            color: #78909c;
+            flex-basis: 100%;
+        }
+    </style>
+
+</head>
+
+<body class="pps-manager-page">
+    <div class="manager-layout">
+        <aside class="manager-sidebar">
+            <div class="manager-logo">DANA<span>.</span><small>PPS MANAGER</small></div>
+            <nav class="manager-navigation">
+                <p class="sidebar-label">MAIN MENU</p>
+                <a href="pps-manager-dashboard.html" class="manager-nav-link active"><span>▦</span> Dashboard</a>
+                <a href="pps-manager-centre.html" class="manager-nav-link"><span>⌂</span> Centre Management</a>
+                <a href="pps-manager-requests.html" class="manager-nav-link"><span>▤</span> Supply Requests</a>
+                <a href="pps-manager-donations.html" class="manager-nav-link"><span>♡</span> Donations</a>
+                <a href="pps-manager-fulfilment.html" class="manager-nav-link"><span>⇄</span> Fulfilment Tracking</a>
+                <p class="sidebar-label">ACCOUNT</p>
+                <a href="pps-manager-settings.html" class="manager-nav-link"><span>⚙</span> Settings</a>
+            </nav>
+            <div class="manager-sidebar-bottom">
+                <div class="manager-account">
+                    <div class="manager-avatar" id="managerAvatar">M</div>
+                    <div><strong id="managerName">Loading manager...</strong><small>PPS Manager</small></div>
+                </div>
+                <button class="manager-logout" id="managerLogout" type="button">Log Out</button>
+            </div>
+        </aside>
+        <main class="manager-main">
+            <header class="manager-topbar">
+                <div>
+                    <p>DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>Manager Dashboard</h2>
+                </div>
+                <div class="manager-top-actions"><span class="demo-label" id="connectionLabel">CONNECTING...</span>
+                    <div class="manager-top-avatar" id="managerTopAvatar">M</div>
+                </div>
+            </header>
+            <section class="manager-content">
+                <div class="manager-welcome">
+                    <div>
+                        <p class="section-eyebrow">YOUR MANAGEMENT OVERVIEW</p>
+                        <h1 id="welcomeHeading">Welcome back!</h1>
+                        <p>Monitor your evacuation centre and coordinate disaster relief activities.</p>
+                    </div>
+                </div>
+                <div id="dashboardMessage" role="status" aria-live="polite"></div>
+                <div class="manager-centre-toolbar">
+
+                    <section class="manager-assignment-banner manager-centre-highlight"
+                        aria-label="Currently selected evacuation centre">
+
+                        <div class="assignment-banner-copy">
+
+                            <span class="assignment-banner-eyebrow" id="centreStatus">
+                                CURRENTLY MANAGING
+                            </span>
+
+                            <h2 id="centreName">Loading assigned centres...</h2>
+
+                            <strong id="centreLocation">
+                                Your assigned evacuation centres
+                            </strong>
+
+                            <small id="centreFilterNote">
+                                Showing data across all assigned evacuation centres.
+                            </small>
+
+                        </div>
+
+                        <label class="assignment-centre-control" for="centreFilter">
+                            <span>View centre</span>
+
+                            <select id="centreFilter">
+                                <option value="all">All Assigned Centres</option>
+                            </select>
+                        </label>
+
+                    </section>
+
+                </div>
+                <div class="manager-section-heading">
+                    <h2>Centre Overview</h2>
+                    <p>Current evacuation centre statistics</p>
+                </div>
+                <div class="manager-stat-grid">
+                    <article class="manager-stat-card">
+                        <div class="stat-icon victims-icon">♙</div>
+                        <p>Total Victims</p>
+                        <h2 id="totalVictims">—</h2><small>People at the centre</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon families-icon">⌂</div>
+                        <p>Total Families</p>
+                        <h2 id="totalFamilies">—</h2><small>Registered families</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon requests-icon">▤</div>
+                        <p>Active Requests</p>
+                        <h2 id="activeRequests">—</h2><small>Supply requests</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon donations-icon">♡</div>
+                        <p>Incoming Donations</p>
+                        <h2 id="incomingDonations">—</h2><small id="donationStatNote">Donation access is being
+                            configured</small>
+                    </article>
+                </div>
+                <div class="manager-dashboard-grid">
+                    <section class="manager-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Activities</h3>
+                                <p>Latest available centre updates</p>
+                            </div>
+                        </div>
+                        <div id="recentActivities">
+                            <p>Loading centre updates...</p>
+                        </div>
+                    </section>
+                    <section class="manager-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Supply Request Summary</h3>
+                                <p>Current essential supply needs</p>
+                            </div>
+                        </div>
+                        <div id="supplySummary">
+                            <p>Loading supply requests...</p>
+                        </div>
+                    </section>
+                </div>
+                <footer class="manager-footer">DANA — Disaster Aid Coordination and Need-Based Crowdfunding System
+                </footer>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="js/pps-manager-dashboard.js"></script>
+</body>
+
+</html>

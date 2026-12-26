@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fulfilment Tracking | DANA PPS Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pps-manager.css">
+    <style>
+        .manager-assignment-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #fff;
+            border: 1px solid #dce9ee;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin: 0 0 26px;
+            box-shadow: 0 5px 18px rgba(20, 70, 90, .04);
+        }
+
+        .assignment-banner-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .assignment-banner-eyebrow {
+            color: #079caf;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .assignment-banner-copy strong {
+            color: #173f52;
+            font-size: 15px;
+        }
+
+        .assignment-banner-copy small {
+            color: #718b98;
+            font-size: 12px;
+        }
+
+        .assignment-centre-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #31566a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .assignment-centre-control select {
+            min-width: 220px;
+            padding: 11px 34px 11px 13px;
+            border: 1px solid #d6e5eb;
+            border-radius: 9px;
+            background: #fff;
+            color: #31566a;
+            font: inherit;
+        }
+
+        @media (max-width:650px) {
+            .manager-assignment-banner {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .assignment-centre-control {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .assignment-centre-control select {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="pps-manager-page">
+    <div class="manager-layout">
+
+        <aside class="manager-sidebar">
+            <div class="manager-logo">
+                DANA<span>.</span>
+                <small>PPS MANAGER</small>
+            </div>
+
+            <nav class="manager-navigation">
+                <p class="sidebar-label">MAIN MENU</p>
+                <a href="pps-manager-dashboard.html" class="manager-nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="pps-manager-centre.html" class="manager-nav-link">
+                    <span>⌂</span> Centre Management
+                </a>
+                <a href="pps-manager-requests.html" class="manager-nav-link">
+                    <span>▤</span> Supply Requests
+                </a>
+                <a href="pps-manager-donations.html" class="manager-nav-link">
+                    <span>♡</span> Donations
+                </a>
+                <a href="pps-manager-fulfilment.html" class="manager-nav-link active">
+                    <span>⇄</span> Fulfilment Tracking
+                </a>
+                <p class="sidebar-label">ACCOUNT</p>
+                <a href="pps-manager-settings.html" class="manager-nav-link">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="manager-sidebar-bottom">
+                <div class="manager-account">
+                    <div class="manager-avatar" id="managerAvatar">M</div>
+                    <div>
+                        <strong id="managerName">Loading manager...</strong>
+                        <small>PPS Manager</small>
+                    </div>
+                </div>
+                <button class="manager-logout" id="managerLogout" type="button">Log Out</button>
+            </div>
+        </aside>
+
+        <main class="manager-main">
+            <header class="manager-topbar">
+                <div>
+                    <p>DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>Fulfilment Tracking</h2>
+                </div>
+                <div class="manager-top-actions">
+                    <span class="demo-label" id="connectionLabel">CONNECTING...</span>
+                    <div class="manager-top-avatar" id="managerTopAvatar">M</div>
+                </div>
+            </header>
+
+            <section class="manager-content">
+                <div id="fulfilmentPageMessage" role="status" aria-live="polite"></div>
+
+                <div class="manager-welcome">
+                    <p class="section-eyebrow">DONATION FULFILMENT</p>
+                    <h1>Donation Fulfilment</h1>
+                    <p>Track donated supplies from funding to dispatch and final physical receipt confirmation.</p>
+                </div>
+
+                <section class="manager-assignment-banner manager-centre-highlight"
+                    aria-label="Currently selected evacuation centre">
+
+                    <div class="assignment-banner-copy">
+                        <span class="assignment-banner-eyebrow">CURRENTLY MANAGING</span>
+
+                        <h2 id="fulfilmentAssignedCentreName">Loading centre...</h2>
+
+                        <strong id="fulfilmentAssignedCentreCount">
+                            Loading assigned centres...
+                        </strong>
+
+                        <small id="fulfilmentAssignedCentreSummary">
+                            Loading centre information...
+                        </small>
+                    </div>
+
+                    <label class="assignment-centre-control" for="fulfilmentCentreFilter">
+                        <span>View centre</span>
+
+                        <select id="fulfilmentCentreFilter" aria-label="Filter fulfilment by evacuation centre">
+                            <option value="all">All Assigned Centres</option>
+                        </select>
+                    </label>
+
+                </section>
+                <div class="manager-stat-grid donation-stat-grid">
+                    <article class="manager-stat-card">
+                        <div class="stat-icon donations-icon">▦</div>
+                        <p>Total Donations</p>
+                        <h2 id="totalFulfilments">—</h2>
+                        <small>All donations for your centre</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon requests-icon">◷</div>
+                        <p>Funded</p>
+                        <h2 id="fundedCount">—</h2>
+                        <small>Awaiting dispatch</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon families-icon">⇄</div>
+                        <p>Dispatched</p>
+                        <h2 id="dispatchedCount">—</h2>
+                        <small>Goods sent to centre</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon victims-icon">✓</div>
+                        <p>Received</p>
+                        <h2 id="receivedCount">—</h2>
+                        <small>Physical receipt confirmed</small>
+                    </article>
+                </div>
+
+                <section class="manager-panel donation-management-panel">
+                    <div class="donation-toolbar">
+                        <div>
+                            <h3>Donation Tracking</h3>
+                            <p>Update fulfilment progress for donations assigned to your centre.</p>
+                        </div>
+                    </div>
+
+                    <div class="donation-filters">
+                        <input type="search" id="fulfilmentSearch" placeholder="Search donor, item or reference...">
+                        <select id="fulfilmentFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="funded">Funded</option>
+                            <option value="dispatched">Dispatched</option>
+                            <option value="received">Received</option>
+                        </select>
+                    </div>
+
+                    <div class="donation-table-wrapper">
+                        <table class="donation-table">
+                            <thead>
+                                <tr>
+                                    <th>REFERENCE</th>
+                                    <th>DONOR</th>
+                                    <th>SUPPLY ITEM</th>
+                                    <th>QUANTITY</th>
+                                    <th>FULFILMENT STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fulfilmentTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="fulfilmentEmptyState" class="request-empty-state" hidden>
+                        No donations found.
+                    </div>
+                </section>
+
+                <footer class="manager-footer">
+                    DANA — Disaster Aid Coordination and Need-Based Crowdfunding System
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <div class="donation-modal" id="fulfilmentModal" hidden>
+        <div class="donation-modal-content">
+            <div class="donation-modal-header">
+                <div>
+                    <h3>Fulfilment Details</h3>
+                    <p>Review the donation and record its fulfilment progress.</p>
+                </div>
+                <button type="button" id="closeFulfilmentModal" class="close-request-modal"
+                    aria-label="Close">×</button>
+            </div>
+
+            <div id="fulfilmentDetailsContent"></div>
+
+            <div class="donation-modal-actions fulfilment-modal-actions">
+                <button type="button" id="closeFulfilmentDetails" class="cancel-request-button">Close</button>
+                <button type="button" id="dispatchButton" class="verify-donation-button">Mark as Dispatched</button>
+                <button type="button" id="receiveButton" class="verify-donation-button">Confirm Goods Received</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/pps-manager-fulfilment.js"></script>
+</body>
+
+</html>

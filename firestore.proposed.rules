@@ -1,0 +1,355 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =====================================================
+    // AUTHENTICATION AND ROLE HELPERS
+    // =====================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isActiveAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admin_users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.status == 'active'
+        && get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.is_verified == true;
+    }
+
+    function isActiveManager() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/pps_manager/$(request.auth.uid))
+        && get(/databases/$(database)/documents/pps_manager/$(request.auth.uid)).data.role == 'pps_manager'
+        && get(/databases/$(database)/documents/pps_manager/$(request.auth.uid)).data.status == 'active'
+        && get(/databases/$(database)/documents/pps_manager/$(request.auth.uid)).data.is_verified == true;
+    }
+
+    function managesCentre(centreId) {
+      return isActiveManager()
+        && exists(/databases/$(database)/documents/evacuation_center/$(centreId))
+        && get(/databases/$(database)/documents/evacuation_center/$(centreId)).data.manager_id == request.auth.uid;
+    }
+
+    // =====================================================
+    // CENTRE APPLICATIONS
+    // =====================================================
+    match /centre_submissions/{submissionId} {
+      // A manager can read only their own application; Admin can review all.
+      allow get, list: if isActiveAdmin()
+        || (isActiveManager() && resource.data.manager_id == request.auth.uid);
+
+      // The current PPS Manager form supplies this complete schema.
+      allow create: if isActiveManager()
+        && request.resource.data.keys().hasAll([
+          'centre_name', 'address', 'district', 'contact_number', 'email',
+          'proposed_total_victim', 'proposed_total_family', 'proposed_capacity',
+          'manager_id', 'manager_name', 'manager_email', 'created_by',
+          'status', 'created_at'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'centre_name', 'address', 'district', 'contact_number', 'email',
+          'proposed_total_victim', 'proposed_total_family', 'proposed_capacity',
+          'manager_id', 'manager_name', 'manager_email', 'created_by',
+          'status', 'created_at'
+        ])
+        && request.resource.data.centre_name is string
+        && request.resource.data.centre_name.size() > 0
+        && request.resource.data.address is string
+        && request.resource.data.address.size() > 0
+        && request.resource.data.district is string
+        && request.resource.data.district.size() > 0
+        && request.resource.data.contact_number is string
+        && request.resource.data.email is string
+        && request.resource.data.manager_id == request.auth.uid
+        && request.resource.data.created_by == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.proposed_total_victim is int
+        && request.resource.data.proposed_total_victim >= 0
+        && request.resource.data.proposed_total_family is int
+        && request.resource.data.proposed_total_family >= 0
+        && request.resource.data.proposed_capacity is int
+        && request.resource.data.proposed_capacity >= 1
+        && request.resource.data.created_at == request.time;
+
+      // Only an active Admin may decide a still-pending application.
+      allow update: if isActiveAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'approval_status', 'approved_centre_id',
+          'rejection_reason', 'reviewed_by', 'reviewed_by_name',
+          'reviewed_at', 'updated_at'
+        ])
+        && request.resource.data.reviewed_by == request.auth.uid
+        && request.resource.data.reviewed_by_name is string
+        && request.resource.data.reviewed_by_name.size() > 0
+        && request.resource.data.reviewed_at == request.time
+        && request.resource.data.updated_at == request.time
+        && request.resource.data.approval_status == request.resource.data.status
+        && (
+          (request.resource.data.status == 'approved'
+            && request.resource.data.approved_centre_id is string
+            && request.resource.data.approved_centre_id.size() > 0
+            && !('rejection_reason' in request.resource.data))
+          ||
+          (request.resource.data.status == 'rejected'
+            && request.resource.data.rejection_reason is string
+            && request.resource.data.rejection_reason.size() > 0
+            && !('approved_centre_id' in request.resource.data))
+        );
+
+      allow delete: if false;
+    }
+
+    // =====================================================
+    // EVACUATION CENTRES
+    // =====================================================
+    match /evacuation_center/{centerId} {
+      // Public read is retained for donor-facing centre discovery.
+      allow read: if true;
+
+      // Admin portal creates centres directly and during approval batches.
+      allow create: if isActiveAdmin()
+        && request.resource.data.center_name is string
+        && request.resource.data.center_name.size() > 0
+        && request.resource.data.manager_id is string
+        && request.resource.data.approval_status in ['approved', 'pending']
+        && request.resource.data.status in ['active', 'inactive'];
+
+      // Admin centre management and manager assignment update only these fields.
+      allow update: if isActiveAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'center_name', 'address', 'district', 'capacity', 'manager_id',
+          'contact', 'email', 'approval_status', 'manager_name',
+          'total_victim', 'total_family', 'status', 'updated_at'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // =====================================================
+    // SUPPLY REQUESTS
+    // =====================================================
+    match /supply_request/{requestId} {
+      allow read: if true;
+
+      // Preserve donor funding transaction protection.
+      allow update: if isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'quantity_funded', 'request_status', 'last_donation_id'
+        ])
+        && request.resource.data.last_donation_id is string
+        && request.resource.data.quantity_funded is int
+        && request.resource.data.quantity_funded > resource.data.quantity_funded
+        && request.resource.data.quantity_funded <= resource.data.quantity_needed
+        && getAfter(/databases/$(database)/documents/donation_ledger/$(request.resource.data.last_donation_id)).data.request_id == requestId
+        && getAfter(/databases/$(database)/documents/donation_ledger/$(request.resource.data.last_donation_id)).data.center_id == resource.data.center_id
+        && getAfter(/databases/$(database)/documents/donation_ledger/$(request.resource.data.last_donation_id)).data.donor_uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/donation_ledger/$(request.resource.data.last_donation_id)).data.quantity_donated == request.resource.data.quantity_funded - resource.data.quantity_funded
+        && request.resource.data.request_status == (
+          request.resource.data.quantity_funded >= request.resource.data.quantity_needed
+            ? 'fulfilled'
+            : 'partially funded'
+        );
+
+      // PPS Manager creates a request only for a centre assigned to them.
+      allow create: if isActiveManager()
+        && request.resource.data.keys().hasAll([
+          'center_id', 'item_name', 'category', 'quantity_needed',
+          'quantity_funded', 'request_status', 'created_by', 'created_at'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'center_id', 'item_name', 'category', 'quantity_needed',
+          'quantity_funded', 'request_status', 'unit', 'description',
+          'created_by', 'created_at'
+        ])
+        && request.resource.data.center_id is string
+        && managesCentre(request.resource.data.center_id)
+        && request.resource.data.item_name is string
+        && request.resource.data.item_name.size() > 0
+        && request.resource.data.category is string
+        && request.resource.data.quantity_needed is int
+        && request.resource.data.quantity_needed > 0
+        && request.resource.data.quantity_funded == 0
+        && request.resource.data.request_status == 'pending'
+        && request.resource.data.created_by == request.auth.uid
+        && request.resource.data.created_at == request.time;
+
+      // PPS Manager may edit request details, never funding fields.
+      allow update: if isActiveManager()
+        && resource.data.center_id is string
+        && managesCentre(resource.data.center_id)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'item_name', 'category', 'quantity_needed', 'unit', 'description'
+        ])
+        && request.resource.data.item_name is string
+        && request.resource.data.item_name.size() > 0
+        && request.resource.data.category is string
+        && request.resource.data.quantity_needed is int
+        && request.resource.data.quantity_needed > 0
+        && request.resource.data.quantity_needed >= resource.data.quantity_funded;
+
+      allow delete: if false;
+    }
+
+    // =====================================================
+    // PPS MANAGER ACCOUNTS
+    // =====================================================
+    match /pps_manager/{managerId} {
+      allow get: if isSignedIn()
+        && (request.auth.uid == managerId || isActiveAdmin());
+      allow list: if isActiveAdmin();
+
+      // Admin may edit profile/contact/status only. Role and verification
+      // remain controlled by a trusted environment or Firebase Console.
+      allow update: if isActiveAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'phone', 'status', 'updated_at'
+        ])
+        && request.resource.data.status in ['active', 'suspended', 'pending'];
+
+      allow create, delete: if false;
+    }
+
+    // =====================================================
+    // ADMIN ACCOUNTS
+    // =====================================================
+    match /admin_users/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // =====================================================
+    // DONATION LEDGER
+    // =====================================================
+    match /donation_ledger/{donationId} {
+      // Donor's own records, assigned-centre manager records, and Admin review.
+      allow read: if isActiveAdmin()
+        || (isSignedIn() && resource.data.donor_uid == request.auth.uid)
+        || (isActiveManager()
+          && resource.data.center_id is string
+          && managesCentre(resource.data.center_id));
+
+      // Preserve donor creation tied to a matching funding transaction.
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll([
+          'center_id', 'request_id', 'amount_simulated', 'quantity_donated',
+          'donor_name', 'donor_uid', 'is_anonymous', 'public_donor_name',
+          'fulfillment_status', 'timestamp'
+        ])
+        && request.resource.data.donor_uid == request.auth.uid
+        && request.resource.data.is_anonymous is bool
+        && request.resource.data.public_donor_name is string
+        && (request.resource.data.is_anonymous == true
+          ? request.resource.data.public_donor_name == 'Anonymous Donor'
+          : request.resource.data.public_donor_name == request.resource.data.donor_name)
+        && request.resource.data.fulfillment_status == 'funded'
+        && request.resource.data.amount_simulated is number
+        && request.resource.data.amount_simulated > 0
+        && request.resource.data.quantity_donated is int
+        && request.resource.data.quantity_donated > 0
+        && request.resource.data.timestamp == request.time
+        && getAfter(/databases/$(database)/documents/supply_request/$(request.resource.data.request_id)).data.last_donation_id == donationId;
+
+      // Admin and assigned PPS Manager can verify a pending donation.
+      allow update: if (
+          isActiveAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'verification_status', 'verified_at', 'verified_by', 'verified_by_name'
+          ])
+          && request.resource.data.verification_status == 'verified'
+          && request.resource.data.verified_at == request.time
+          && request.resource.data.verified_by == request.auth.uid
+          && request.resource.data.verified_by_name is string
+          && request.resource.data.verified_by_name.size() > 0
+          && (!('verification_status' in resource.data) || resource.data.verification_status == 'pending')
+        ) || (
+          isActiveManager()
+          && resource.data.center_id is string
+          && managesCentre(resource.data.center_id)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'verification_status', 'verified_at', 'verified_by', 'verified_by_name'
+          ])
+          && request.resource.data.verification_status == 'verified'
+          && request.resource.data.verified_at == request.time
+          && request.resource.data.verified_by == request.auth.uid
+          && request.resource.data.verified_by_name is string
+          && request.resource.data.verified_by_name.size() > 0
+          && (!('verification_status' in resource.data) || resource.data.verification_status == 'pending')
+        ) || (
+          // PPS Manager fulfilment progression: funded -> dispatched -> received.
+          isActiveManager()
+          && resource.data.center_id is string
+          && managesCentre(resource.data.center_id)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'fulfillment_status', 'dispatched_at', 'dispatched_by',
+            'dispatched_by_name', 'received_at', 'received_by', 'received_by_name'
+          ])
+          && (
+            (resource.data.fulfillment_status == 'funded'
+              && request.resource.data.fulfillment_status == 'dispatched'
+              && request.resource.data.dispatched_at == request.time
+              && request.resource.data.dispatched_by == request.auth.uid
+              && request.resource.data.dispatched_by_name is string
+              && request.resource.data.dispatched_by_name.size() > 0
+              && !('received_at' in request.resource.data)
+              && !('received_by' in request.resource.data)
+              && !('received_by_name' in request.resource.data))
+            ||
+            (resource.data.fulfillment_status == 'dispatched'
+              && request.resource.data.fulfillment_status == 'received'
+              && request.resource.data.received_at == request.time
+              && request.resource.data.received_by == request.auth.uid
+              && request.resource.data.received_by_name is string
+              && request.resource.data.received_by_name.size() > 0
+              && request.resource.data.dispatched_at == resource.data.dispatched_at
+              && request.resource.data.dispatched_by == resource.data.dispatched_by
+              && request.resource.data.dispatched_by_name == resource.data.dispatched_by_name)
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // =====================================================
+    // NEWS UPDATES
+    // =====================================================
+    match /news_updates/{newsId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // =====================================================
+    // DONOR PROFILES
+    // =====================================================
+    match /donor_profiles/{donorId} {
+      allow read: if isSignedIn() && request.auth.uid == donorId;
+      allow create, update: if isSignedIn()
+        && request.auth.uid == donorId
+        && request.resource.data.keys().hasOnly(['displayName', 'photoURL', 'updatedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.photoURL is string
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // =====================================================
+    // DONOR NOTIFICATIONS
+    // =====================================================
+    match /donor_notifications/{notificationId} {
+      allow read: if isSignedIn() && resource.data.donor_uid == request.auth.uid;
+      allow update: if isSignedIn()
+        && resource.data.donor_uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['is_read'])
+        && request.resource.data.is_read == true;
+      allow create, delete: if false;
+    }
+
+    // Deny anything not explicitly covered above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

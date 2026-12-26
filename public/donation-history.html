@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation History | DANA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="donor-dashboard.html" class="logo">
+                DANA<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="donor-dashboard.html" id="navDashboardLink" hidden>
+                    My Dashboard
+                </a>
+
+                <a href="evacuation-centres.html" id="navCentresLink" hidden>
+                    Evacuation Centres
+                </a>
+
+                <a href="donation-history.html" id="navHistoryLink" hidden>
+                    Donation History
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" id="navLoginLink">Log In</a>
+
+                <a href="register.html" id="navRegisterLink" class="btn btn-primary">
+                    Get Started
+                </a>
+
+                <a href="profile.html" class="profile-nav-link" id="navProfileLink" title="My Profile"
+                    aria-label="My Profile" hidden>
+                    <span id="navProfileAvatar">👤</span>
+                </a>
+
+                <a href="#" id="navLogoutLink" class="login-link" hidden>
+                    Log Out
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <span class="eyebrow">YOUR CONTRIBUTIONS</span>
+            <h1>Donation History</h1>
+            <p>
+                Track your contributions and follow the progress
+                of the relief supplies you have supported.
+            </p>
+        </section>
+
+        <section class="donation-summary-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR IMPACT</span>
+                    <h2>Donation Overview</h2>
+                    <p>A summary of your contributions to evacuation centres.</p>
+                </div>
+            </div>
+
+            <div class="donation-summary-grid">
+                <div class="dashboard-stat-card">
+                    <span>Total Donations</span>
+                    <strong id="historyTotalDonations">0</strong>
+                </div>
+
+                <div class="dashboard-stat-card">
+                    <span>Total Contribution</span>
+                    <strong id="historyTotalAmount">RM 0.00</strong>
+                </div>
+
+                <div class="dashboard-stat-card">
+                    <span>Total Items Donated</span>
+                    <strong id="historyTotalQuantity">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="donation-records-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DONOR RECORDS</span>
+                    <h2>My Contributions</h2>
+                    <p>View your previous simulated donations.</p>
+                </div>
+            </div>
+
+            <div class="donation-history-grid" id="donationHistoryGrid">
+                <p>Loading your donation history...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/donation-history.js"></script>
+    <script type="module" src="js/nav-auth.js"></script>
+
+</body>
+
+</html>

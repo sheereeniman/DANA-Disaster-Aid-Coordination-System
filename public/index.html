@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DANA | Disaster Aid Coordination</title>
+
+    <meta name="description"
+        content="DANA connects communities with evacuation centres through transparent, need-based disaster relief donations.">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="logo">DANA<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#centres">Evacuation Centres</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-link" id="navLoginLink">
+                Log In
+            </a>
+
+            <a href="register.html" class="btn btn-primary" id="navRegisterLink">
+                Get Started
+            </a>
+
+            <a href="donor-dashboard.html" class="btn btn-primary" id="navDashboardLink" hidden>
+                My Dashboard
+            </a>
+
+            <a href="#" class="login-link" id="navLogoutLink" hidden>
+                Log Out
+            </a>
+        </div>
+    </header>
+
+
+    <!-- HERO SLIDESHOW -->
+    <main>
+
+        <section class="dana-hero-slider" id="home">
+
+            <!-- SLIDE 1 -->
+            <div class="dana-slide active">
+                <img src="https://www.preventionweb.net/sites/default/files/2022-05/Image-Malaysia-flood-boat-rescue-min.jpg"
+                    alt="Flood affected community receiving disaster relief">
+
+                <div class="dana-slide-overlay"></div>
+
+                <div class="dana-slide-content">
+                    <span class="eyebrow">DISASTER RELIEF • COMMUNITY SUPPORT</span>
+
+                    <h1>
+                        Every contribution<br>
+                        brings <span>hope.</span>
+                    </h1>
+
+                    <p>
+                        Supporting communities in need through transparent,
+                        coordinated and need-based disaster relief.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#centres" class="btn btn-primary">
+                            Explore Centres
+                        </a>
+
+                        <a href="#about" class="btn btn-light">
+                            Learn About DANA
+                        </a>
+                    </div>
+
+                    <span class="dana-slide-number">01 / 03</span>
+                </div>
+            </div>
+
+
+            <!-- SLIDE 2 -->
+            <div class="dana-slide">
+                <img src="https://assets.astroaudio.com.my/brands_syok/media/Article/2023/Dec/08/photo-4-3.jpg"
+                    alt="Volunteers organising community aid supplies">
+
+                <div class="dana-slide-overlay"></div>
+
+                <div class="dana-slide-content">
+                    <span class="eyebrow">UNITED THROUGH KINDNESS</span>
+
+                    <h1>
+                        Together, we can<br>
+                        make a <span>difference.</span>
+                    </h1>
+
+                    <p>
+                        Every helping hand matters. Join a community working
+                        together to support people affected by disasters.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#centres" class="btn btn-primary">
+                            Support a Centre
+                        </a>
+
+                        <a href="register.html" class="btn btn-light">
+                            Join DANA
+                        </a>
+                    </div>
+
+                    <span class="dana-slide-number">02 / 03</span>
+                </div>
+            </div>
+
+
+            <!-- SLIDE 3 -->
+            <div class="dana-slide">
+                <img src="https://www.sinarharian.com.my/uploads/images/2023/11/07/2414852.jpg"
+                    alt="Volunteers helping communities in need">
+
+                <div class="dana-slide-overlay"></div>
+
+                <div class="dana-slide-content">
+                    <span class="eyebrow">TRANSPARENT • NEED-BASED • RESPONSIBLE</span>
+
+                    <h1>
+                        Help where<br>
+                        it matters <span>most.</span>
+                    </h1>
+
+                    <p>
+                        Discover real supply needs at evacuation centres
+                        and follow the progress of your contributions.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#centres" class="btn btn-primary">
+                            Make a Contribution
+                        </a>
+
+                        <a href="#about" class="btn btn-light">
+                            Discover DANA
+                        </a>
+                    </div>
+
+                    <span class="dana-slide-number">03 / 03</span>
+                </div>
+            </div>
+
+
+            <!-- SLIDESHOW CONTROLS -->
+            <div class="dana-slider-controls">
+
+                <button type="button" class="dana-slider-arrow" id="prevSlide" aria-label="Previous slide">
+                    &#8592;
+                </button>
+
+                <div class="dana-slider-dots">
+                    <button class="dana-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+
+                    <button class="dana-dot" data-slide="1" aria-label="Go to slide 2"></button>
+
+                    <button class="dana-dot" data-slide="2" aria-label="Go to slide 3"></button>
+                </div>
+
+                <button type="button" class="dana-slider-arrow" id="nextSlide" aria-label="Next slide">
+                    &#8594;
+                </button>
+
+            </div>
+
+            <div class="dana-slider-progress">
+                <div id="danaProgressBar"></div>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+        <section class="intro-section" id="about">
+
+            <div class="section-heading">
+                <span class="eyebrow">WHAT IS DANA?</span>
+
+                <h2>
+                    Making disaster relief<br>
+                    more <span>transparent.</span>
+                </h2>
+            </div>
+
+            <p class="intro-description">
+                DANA is a disaster aid coordination and need-based
+                crowdfunding system that connects public donors with
+                evacuation centres. It helps communities communicate
+                their needs while allowing donors to follow the progress
+                of their contributions.
+            </p>
+
+        </section>
+
+
+        <!-- EVACUATION CENTRES -->
+        <section class="centres-section" id="centres">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="eyebrow">MAKE A DIFFERENCE</span>
+                    <h2>Centres in need of support</h2>
+                    <p>
+                        Explore the needs of evacuation centres and
+                        discover where your support can help.
+                    </p>
+                </div>
+
+                <span class="live-label">
+                    <span class="status-dot"></span>
+                    Live updates
+                </span>
+
+            </div>
+
+            <div class="centre-grid" id="centreGrid">
+                <p class="loading-message">Loading evacuation centres...</p>
+            </div>
+
+            <p class="demo-note">
+                Evacuation centre information is retrieved from the
+                DANA database and updated in real time.
+            </p>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+
+            <span class="eyebrow">BE PART OF THE CHANGE</span>
+
+            <h2>
+                Small contributions.<br>
+                <span>Meaningful impact.</span>
+            </h2>
+
+            <p>
+                Help provide essential supplies to communities
+                affected by disasters.
+            </p>
+
+            <a href="register.html" class="btn btn-light" id="joinDanaLink">
+                Join DANA Today
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="index.html" class="logo">DANA<span>.</span></a>
+
+        <p>
+            Disaster Aid Coordination and Need-Based Crowdfunding System.
+        </p>
+
+        <span>© 2026 DANA. All rights reserved.</span>
+
+    </footer>
+
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/nav-auth.js"></script>
+
+
+    <!-- HERO SLIDESHOW JAVASCRIPT -->
+    <script>
+        const slides = document.querySelectorAll(".dana-slide");
+        const dots = document.querySelectorAll(".dana-dot");
+
+        const nextButton = document.getElementById("nextSlide");
+        const prevButton = document.getElementById("prevSlide");
+        const progressBar = document.getElementById("danaProgressBar");
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        const slideDuration = 6000;
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove("active");
+            dots[currentSlide].classList.remove("active");
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+            dots[currentSlide].classList.add("active");
+
+            restartProgress();
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function restartProgress() {
+            clearInterval(slideInterval);
+
+            progressBar.style.transition = "none";
+            progressBar.style.width = "0%";
+
+            void progressBar.offsetWidth;
+
+            progressBar.style.transition = `width ${slideDuration}ms linear`;
+            progressBar.style.width = "100%";
+
+            slideInterval = setInterval(nextSlide, slideDuration);
+        }
+
+        nextButton.addEventListener("click", () => {
+            nextSlide();
+        });
+
+        prevButton.addEventListener("click", () => {
+            previousSlide();
+        });
+
+        dots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+                showSlide(Number(dot.dataset.slide));
+            });
+        });
+
+        restartProgress();
+    </script>
+
+</body>
+
+</html>

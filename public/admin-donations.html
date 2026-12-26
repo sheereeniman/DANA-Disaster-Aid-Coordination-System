@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Overview | DANA Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+    <div class="admin-layout">
+        <!-- SIDEBAR: shared admin navigation -->
+        <aside class="admin-sidebar">
+            <a class="admin-brand" href="admin-dashboard.html">DANA<span>.</span><small>ADMIN CONTROL</small></a>
+            <div class="admin-security-label"><span class="security-dot"></span> SECURE ADMIN AREA</div>
+            <nav class="admin-navigation" aria-label="Admin navigation">
+                <p class="admin-nav-label">COMMAND CENTRE</p>
+                <a class="admin-nav-link" href="admin-dashboard.html"><span>▦</span> System Overview</a>
+                <p class="admin-nav-label">MANAGEMENT</p>
+                <a class="admin-nav-link" href="admin-centres.html"><span>⌂</span> Evacuation Centres</a>
+                <a class="admin-nav-link" href="admin-managers.html"><span>♙</span> PPS Managers</a>
+                <a class="admin-nav-link" href="admin-approvals.html"><span>✓</span> Centre Approvals <b
+                        id="approvalNavCount">—</b></a>
+                <p class="admin-nav-label">MONITORING</p>
+                <a class="admin-nav-link" href="admin-supply-requests.html"><span>▤</span> Supply Requests</a>
+                <a class="admin-nav-link active" href="admin-donations.html" aria-current="page"><span>♡</span> Donation
+                    Overview</a>
+                <a class="admin-nav-link" href="admin-fulfilment.html"><span>⇄</span> Fulfilment Tracking</a>
+                <a class="admin-nav-link" href="admin-activity.html"><span>◷</span> System Activity</a>
+                <p class="admin-nav-label">ACCOUNT</p>
+                <a class="admin-nav-link" href="admin-settings.html"><span>⚙</span> Admin Settings</a>
+            </nav>
+            <div class="admin-sidebar-bottom">
+                <div class="admin-account">
+                    <div class="admin-avatar" id="adminAvatar">A</div>
+                    <div class="admin-account-copy"><strong id="adminName">Administrator</strong><small>System
+                            Administrator</small></div>
+                </div>
+                <button class="admin-logout" id="adminLogoutBtn" type="button">↪ &nbsp; Log Out</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div>
+                    <p>DANA DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>Donation Overview</h2>
+                </div>
+                <div class="admin-top-actions"><span class="admin-control-chip"><span>◆</span> ADMIN CONTROL</span>
+                    <div class="admin-top-avatar" id="adminTopAvatar">A</div>
+                </div>
+            </header>
+
+            <section class="admin-content">
+                <div class="admin-welcome-row">
+                    <div class="admin-welcome">
+                        <p class="admin-eyebrow">MONITORING / DONATION OVERVIEW</p>
+                        <h1>Donation Overview</h1>
+                        <p>Monitor contributions, review donation records and verify transactions across the DANA
+                            system.</p>
+                    </div>
+                    <div class="system-status"><span class="status-pulse"></span>
+                        <div><strong>ADMIN SESSION</strong><small id="sessionStatus">Checking access...</small></div>
+                    </div>
+                </div>
+
+                <div class="admin-alert" id="donationsAlert" role="status" hidden></div>
+
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Donation Statistics</h2>
+                        <p>Overview of monetary and goods contributions</p>
+                    </div>
+                    <span class="live-indicator"><i></i> LIVE DATA</span>
+                </div>
+
+                <div class="admin-stat-grid">
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top"><span class="admin-stat-icon navy">♡</span><span
+                                class="admin-stat-tag">TOTAL</span></div>
+                        <p>Total Donations</p>
+                        <h3 id="totalDonations">—</h3><small>Recorded contributions</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top"><span class="admin-stat-icon green">✓</span><span
+                                class="admin-stat-tag">VERIFIED</span></div>
+                        <p>Verified Donations</p>
+                        <h3 id="verifiedDonations">—</h3><small>Successfully verified</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top"><span class="admin-stat-icon amber">◷</span><span
+                                class="admin-stat-tag">PENDING</span></div>
+                        <p>Pending Verification</p>
+                        <h3 id="pendingDonations">—</h3><small>Awaiting review</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top"><span class="admin-stat-icon cyan">RM</span><span
+                                class="admin-stat-tag">MONETARY</span></div>
+                        <p>Total Monetary Value</p>
+                        <h3 id="totalDonationValue">RM 0.00</h3><small>Recorded monetary contributions</small>
+                    </article>
+                </div>
+
+                <section class="admin-panel">
+                    <div class="admin-panel-heading">
+                        <div><span class="admin-panel-kicker">DONATION DIRECTORY</span>
+                            <h2>Donation Records</h2>
+                            <p>View and monitor all donor contributions across the system.</p>
+                        </div>
+                    </div>
+                    <div class="admin-filter-row donation-filter-row">
+                        <input type="search" id="donationSearch" placeholder="Search donor or transaction reference..."
+                            aria-label="Search donations">
+                        <select id="donationStatusFilter" aria-label="Filter by verification status">
+                            <option value="all">All Verification Statuses</option>
+                            <option value="pending">Pending Verification</option>
+                            <option value="verified">Verified</option>
+                        </select>
+                        <select id="donationTypeFilter" aria-label="Filter by donation type">
+                            <option value="all">All Donation Types</option>
+                            <option value="monetary">Monetary</option>
+                            <option value="goods">Goods</option>
+                        </select>
+                        <select id="donationDateFilter" aria-label="Filter by date">
+                            <option value="all">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                        </select>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction Reference</th>
+                                    <th>Donor</th>
+                                    <th>Donation Type</th>
+                                    <th>Contribution</th>
+                                    <th>Centre</th>
+                                    <th>Date</th>
+                                    <th>Verification</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donationsTableBody">
+                                <tr>
+                                    <td colspan="8">Loading donation records...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="admin-table-footer"><span id="donationsResultCount">Showing 0 donations</span>
+                        <div class="admin-pagination" id="donationsPagination"></div>
+                    </div>
+                </section>
+
+                <section class="admin-panel">
+                    <div class="admin-panel-heading">
+                        <div><span class="admin-panel-kicker">ADMINISTRATIVE GUIDANCE</span>
+                            <h3>Donation Monitoring Information</h3>
+                            <p>
+                                Administrators can monitor donation records and review
+                                donation verification and fulfilment statuses across DANA.
+                                Donation verification and goods-received confirmation
+                                are handled by the assigned PPS Manager.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="admin-footer"><span>DANA — Disaster Aid Coordination and Need-Based Crowdfunding
+                        System</span><span>ADMINISTRATOR ACCESS</span></footer>
+            </section>
+        </main>
+    </div>
+
+    <!-- DONATION DETAILS MODAL -->
+    <div class="admin-modal-overlay" id="donationDetailsModal" hidden>
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <div>
+                    <p class="admin-eyebrow">DONATION RECORD</p>
+                    <h2>Donation Details</h2>
+                    <p>Review the contribution information below.</p>
+                </div><button type="button" class="admin-modal-close" id="closeDonationDetails"
+                    aria-label="Close modal">&times;</button>
+            </div>
+            <div id="donationDetailsContent"><!-- Donation details populated by JavaScript --></div>
+            <div class="admin-modal-actions"><button type="button" class="admin-secondary-btn"
+                    id="closeDonationDetailsBtn">Close</button></div>
+        </div>
+    </div>
+
+
+    <script type="module" src="js/admin-donations.js"></script>
+</body>
+
+</html>

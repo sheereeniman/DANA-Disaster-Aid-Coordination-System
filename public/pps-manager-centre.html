@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Management | DANA PPS Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pps-manager.css">
+    <style>
+        .centre-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+            margin-top: 22px
+        }
+
+        .centre-management-card {
+            background: #fff;
+            border: 1px solid #dce9ed;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 6px 20px #1744570a
+        }
+
+        .centre-card-top,
+        .centre-list-toolbar,
+        .submission-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .centre-management-card h3 {
+            color: #123d50;
+            margin: 14px 0 6px
+        }
+
+        .centre-card-address {
+            color: #718995;
+            min-height: 20px
+        }
+
+        .centre-card-status,
+        .submission-status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 24px;
+            background: #e5f8ec;
+            color: #16804a;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .centre-card-status.full {
+            background: #fff3df;
+            color: #9a6500
+        }
+
+        .centre-card-status.closed {
+            background: #fdeaea;
+            color: #b83434
+        }
+
+        .centre-card-statistics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            background: #f4f9fa;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 18px 0
+        }
+
+        .centre-card-statistics strong {
+            display: block;
+            font-size: 21px;
+            color: #123d50
+        }
+
+        .centre-card-statistics span {
+            font-size: 12px;
+            color: #718995
+        }
+
+        .centre-card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .centre-card-actions a,
+        .centre-card-actions button {
+            flex: 1;
+            min-width: 95px;
+            text-align: center;
+            border: 1px solid #cfe1e7;
+            border-radius: 9px;
+            padding: 10px 8px;
+            background: #fff;
+            color: #008da3;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none
+        }
+
+        .centre-card-actions a.primary {
+            background: #079eb0;
+            color: white;
+            border-color: #079eb0
+        }
+
+        .centre-submission-panel {
+            margin-top: 24px
+        }
+
+        .submission-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 16px
+        }
+
+        .submission-row {
+            padding: 15px;
+            border: 1px solid #e0ebee;
+            border-radius: 12px;
+            background: white
+        }
+
+        .submission-row strong {
+            display: block;
+            color: #174457
+        }
+
+        .submission-row small {
+            color: #78909a
+        }
+
+        .submission-status.pending {
+            background: #fff3dc;
+            color: #9a6500
+        }
+
+        .submission-status.approved {
+            background: #e5f8ec;
+            color: #16804a
+        }
+
+        .submission-status.rejected {
+            background: #fdeaea;
+            color: #b83434
+        }
+
+        .centre-detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e8eff1
+        }
+
+        .centre-detail-row span {
+            color: #718995
+        }
+
+        .centre-detail-row strong {
+            text-align: right;
+            color: #173f51
+        }
+
+        .centre-message {
+            padding: 13px 15px;
+            border-radius: 11px;
+            background: #eaf8fb;
+            color: #176477;
+            margin: 14px 0
+        }
+
+        .centre-message.error {
+            background: #fff0f0;
+            color: #a83232
+        }
+
+        .centre-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .centre-form-grid .full {
+            grid-column: 1/-1
+        }
+
+        .centre-form-grid label {
+            display: block;
+            font-weight: 600;
+            margin: 10px 0 6px
+        }
+
+        .centre-form-grid input,
+        .centre-form-grid textarea {
+            box-sizing: border-box;
+            width: 100%
+        }
+
+        @media(max-width:650px) {
+            .centre-form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .centre-form-grid .full {
+                grid-column: auto
+            }
+
+            .submission-row {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body class="pps-manager-page">
+    <div class="manager-layout">
+        <aside class="manager-sidebar">
+            <div class="manager-logo">DANA<span>.</span><small>PPS MANAGER</small></div>
+            <nav class="manager-navigation">
+                <p class="sidebar-label">MAIN MENU</p>
+                <a href="pps-manager-dashboard.html" class="manager-nav-link"><span>▦</span> Dashboard</a>
+                <a href="pps-manager-centre.html" class="manager-nav-link active"><span>⌂</span> Centre Management</a>
+                <a href="pps-manager-requests.html" class="manager-nav-link"><span>▤</span> Supply Requests</a>
+                <a href="pps-manager-donations.html" class="manager-nav-link"><span>♡</span> Donations</a>
+                <a href="pps-manager-fulfilment.html" class="manager-nav-link"><span>⇄</span> Fulfilment Tracking</a>
+                <p class="sidebar-label">ACCOUNT</p>
+                <a href="pps-manager-settings.html" class="manager-nav-link"><span>⚙</span> Settings</a>
+            </nav>
+            <div class="manager-sidebar-bottom">
+                <div class="manager-account">
+                    <div class="manager-avatar" id="managerAvatar">M</div>
+                    <div><strong id="managerName">Loading...</strong><small>PPS Manager</small></div>
+                </div><button class="manager-logout" id="managerLogout" type="button">Log Out</button>
+            </div>
+        </aside>
+        <main class="manager-main">
+            <header class="manager-topbar">
+                <div>
+                    <p>DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>Centre Management</h2>
+                </div>
+                <div class="manager-top-actions"><span class="demo-label" id="connectionLabel">CONNECTING...</span>
+                    <div class="manager-top-avatar" id="managerTopAvatar">M</div>
+                </div>
+            </header>
+            <section class="manager-content">
+                <div class="manager-welcome">
+                    <p class="section-eyebrow">EVACUATION CENTRES</p>
+                    <h1>My Evacuation Centres</h1>
+                    <p>Manage every centre assigned to your PPS Manager account from one workspace.</p>
+                </div>
+                <div id="centrePageMessage" class="centre-message" hidden></div>
+                <div class="manager-stat-grid centre-multi-stats">
+                    <article class="manager-stat-card">
+                        <div class="stat-icon donations-icon">⌂</div>
+                        <p>Assigned Centres</p>
+                        <h2 id="totalCentres">0</h2><small>Approved centres assigned to you</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon families-icon">✓</div>
+                        <p>Active Centres</p>
+                        <h2 id="activeCentres">0</h2><small>Currently operating</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon requests-icon">♙</div>
+                        <p>Total Victims</p>
+                        <h2 id="totalCentreVictims">0</h2><small>Across assigned centres</small>
+                    </article>
+                    <article class="manager-stat-card">
+                        <div class="stat-icon victims-icon">♧</div>
+                        <p>Total Families</p>
+                        <h2 id="totalCentreFamilies">0</h2><small>Across assigned centres</small>
+                    </article>
+                </div>
+                <section class="manager-panel centre-list-panel">
+                    <div class="centre-list-toolbar">
+                        <div>
+                            <h3>Assigned Centres</h3>
+                            <p>Select a centre to access its operational records.</p>
+                        </div><button type="button" class="add-request-button" id="addCentreButton">+ Submit New
+                            Centre</button>
+                    </div>
+                    <div class="centre-card-grid" id="centreCardGrid"></div>
+                    <div class="request-empty-state" id="centreEmptyState" hidden>No approved centres are currently
+                        assigned to your account.</div>
+                </section>
+                <section class="manager-panel centre-submission-panel">
+                    <div class="centre-list-toolbar">
+                        <div>
+                            <h3>My Centre Applications</h3>
+                            <p>Track new centre submissions awaiting Admin review.</p>
+                        </div>
+                    </div>
+                    <div id="submissionList" class="submission-list"></div>
+                    <div id="submissionEmptyState" class="request-empty-state" hidden>You have not submitted a new
+                        centre application.</div>
+                </section>
+                <footer class="manager-footer">DANA — Disaster Aid Coordination and Need-Based Crowdfunding System
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <div class="request-modal" id="centreModal" hidden>
+        <div class="request-modal-content">
+            <div class="request-modal-header">
+                <div>
+                    <h3>Submit New Centre</h3>
+                    <p>Your application will be reviewed by Admin before it becomes active.</p>
+                </div><button type="button" class="close-request-modal" id="closeCentreModal">&times;</button>
+            </div>
+            <form id="centreSubmissionForm">
+                <div class="centre-form-grid">
+                    <div class="full"><label for="centreNameInput">Centre Name *</label><input id="centreNameInput"
+                            maxlength="150" required placeholder="e.g. PPS Kuala Krai"></div>
+                    <div class="full"><label for="centreAddressInput">Full Address *</label><textarea
+                            id="centreAddressInput" rows="2" maxlength="500" required
+                            placeholder="Full centre address"></textarea></div>
+                    <div><label for="centreDistrictInput">District *</label><input id="centreDistrictInput"
+                            maxlength="100" required placeholder="e.g. Kota Bharu"></div>
+                    <div><label for="centreContactInput">Contact Number *</label><input id="centreContactInput"
+                            type="tel" maxlength="30" required placeholder="Centre contact number"></div>
+                    <div><label for="centreEmailInput">Centre Email</label><input id="centreEmailInput" type="email"
+                            maxlength="120" placeholder="Optional email"></div>
+                    <div><label for="centreVictimsInput">Estimated Victims</label><input id="centreVictimsInput"
+                            type="number" min="0" step="1" value="0" required></div>
+                    <div><label for="centreFamiliesInput">Estimated Families</label><input id="centreFamiliesInput"
+                            type="number" min="0" step="1" value="0" required></div>
+                    <div class="full"><label for="centreCapacityInput">Proposed Centre Capacity *</label><input
+                            id="centreCapacityInput" type="number" min="1" step="1" value="1" required
+                            placeholder="Maximum number of people the centre can accommodate"></div>
+                </div>
+                <div class="centre-message">Submitting does not activate the centre or make it visible to donors. Admin
+                    approval is required.</div>
+                <div class="request-form-actions"><button type="button" class="cancel-request-button"
+                        id="cancelCentreForm">Cancel</button><button type="submit" class="save-request-button"
+                        id="submitCentreButton">Submit for Approval</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="request-modal" id="centreDetailsModal" hidden>
+        <div class="request-modal-content">
+            <div class="request-modal-header">
+                <div>
+                    <h3 id="centreDetailsTitle">Centre Details</h3>
+                    <p>Centre information and operational shortcuts.</p>
+                </div><button type="button" class="close-request-modal" id="closeCentreDetails">&times;</button>
+            </div>
+            <div id="centreDetailsContent"></div>
+            <div class="request-form-actions"><button type="button" class="cancel-request-button"
+                    id="closeCentreDetailsButton">Close</button></div>
+        </div>
+    </div>
+
+    <!-- EDIT ASSIGNED CENTRE MODAL -->
+    <div class="request-modal" id="editCentreModal" hidden>
+        <div class="request-modal-content">
+            <div class="request-modal-header">
+                <div>
+                    <h3>Edit Evacuation Centre</h3>
+                    <p>Update the information for your assigned centre.</p>
+                </div>
+                <button type="button" class="close-request-modal" id="closeEditCentre">&times;</button>
+            </div>
+
+            <form id="editCentreForm">
+                <input type="hidden" id="editCentreId">
+
+                <div class="centre-form-grid">
+                    <div class="full">
+                        <label for="editCentreName">Centre Name *</label>
+                        <input type="text" id="editCentreName" maxlength="150" required>
+                    </div>
+
+                    <div class="full">
+                        <label for="editCentreDistrict">District / Location *</label>
+                        <input type="text" id="editCentreDistrict" maxlength="150" required>
+                    </div>
+
+                    <div>
+                        <label for="editCentreCapacity">Maximum Capacity *</label>
+                        <input type="number" id="editCentreCapacity" min="1" step="1" required>
+                    </div>
+
+                    <div>
+                        <label for="editCentreVictims">Total Victims</label>
+                        <input type="number" id="editCentreVictims" min="0" step="1" required>
+                    </div>
+
+                    <div>
+                        <label for="editCentreFamilies">Total Families</label>
+                        <input type="number" id="editCentreFamilies" min="0" step="1" required>
+                    </div>
+
+                    <div>
+                        <label for="editCentreContact">Contact Number</label>
+                        <input type="tel" id="editCentreContact" maxlength="30">
+                    </div>
+                </div>
+
+                <div class="centre-message">
+                    You can only edit the basic information of your assigned centre.
+                    Approval status and operational records are managed by Admin.
+                </div>
+
+                <div class="request-form-actions">
+                    <button type="button" class="cancel-request-button" id="cancelEditCentre">Cancel</button>
+
+                    <button type="submit" class="save-request-button" id="saveEditCentre">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/pps-manager-centre.js"></script>
+</body>
+
+</html>

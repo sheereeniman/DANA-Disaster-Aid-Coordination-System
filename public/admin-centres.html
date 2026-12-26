@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evacuation Centres | DANA Admin</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+
+    <div class="admin-layout">
+
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <a class="admin-brand" href="admin-dashboard.html">
+                DANA<span>.</span>
+                <small>ADMIN CONTROL</small>
+            </a>
+
+            <div class="admin-security-label">
+                <span class="security-dot"></span>
+                SECURE ADMIN AREA
+            </div>
+
+            <nav class="admin-navigation" aria-label="Admin navigation">
+
+                <p class="admin-nav-label">COMMAND CENTRE</p>
+
+                <a class="admin-nav-link" href="admin-dashboard.html">
+                    <span>▦</span> System Overview
+                </a>
+
+                <p class="admin-nav-label">MANAGEMENT</p>
+
+                <a class="admin-nav-link active" href="admin-centres.html" aria-current="page">
+                    <span>⌂</span> Evacuation Centres
+                </a>
+
+                <a class="admin-nav-link" href="admin-managers.html">
+                    <span>♙</span> PPS Managers
+                </a>
+
+                <a class="admin-nav-link" href="admin-approvals.html">
+                    <span>✓</span> Centre Approvals
+                    <b id="approvalNavCount">—</b>
+                </a>
+                <p class="admin-nav-label">MONITORING</p>
+                <a class="admin-nav-link" href="admin-supply-requests.html"><span>▤</span> Supply Requests</a>
+
+                <a class="admin-nav-link" href="admin-donations.html">
+                    <span>♡</span> Donation Overview
+                </a>
+
+                <a class="admin-nav-link" href="admin-fulfilment.html">
+                    <span>⇄</span> Fulfilment Tracking
+                </a>
+
+                <a class="admin-nav-link" href="admin-activity.html">
+                    <span>◷</span> System Activity
+                </a>
+
+                <p class="admin-nav-label">ACCOUNT</p>
+
+                <a class="admin-nav-link" href="admin-settings.html">
+                    <span>⚙</span> Admin Settings
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+
+                <div class="admin-account">
+                    <div class="admin-avatar" id="adminAvatar">A</div>
+
+                    <div class="admin-account-copy">
+                        <strong id="adminName">Administrator</strong>
+                        <small>System Administrator</small>
+                    </div>
+                </div>
+
+                <button class="admin-logout" id="adminLogoutBtn" type="button">
+                    ↪ &nbsp; Log Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+
+            <header class="admin-topbar">
+
+                <div>
+                    <p>DANA DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>Evacuation Centres</h2>
+                </div>
+
+                <div class="admin-top-actions">
+
+                    <span class="admin-control-chip">
+                        <span>◆</span> ADMIN CONTROL
+                    </span>
+
+                    <div class="admin-top-avatar" id="adminTopAvatar">A</div>
+
+                </div>
+
+            </header>
+
+
+
+            <section class="admin-content">
+
+                <!-- PAGE INTRODUCTION -->
+                <div class="admin-welcome-row">
+
+                    <div class="admin-welcome">
+
+                        <p class="admin-eyebrow">
+                            MANAGEMENT / EVACUATION CENTRES
+                        </p>
+
+                        <h1>Evacuation Centre Management</h1>
+
+                        <p>
+                            View, manage and monitor registered evacuation centres
+                            across the DANA system.
+                        </p>
+
+                    </div>
+
+                    <div class="system-status">
+
+                        <span class="status-pulse"></span>
+
+                        <div>
+                            <strong>ADMIN SESSION</strong>
+                            <small id="sessionStatus">Checking access...</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ALERT MESSAGE -->
+                <div class="admin-alert" id="centresAlert" role="status" hidden>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="admin-section-heading">
+
+                    <div>
+                        <h2>Centre Statistics</h2>
+                        <p>Overview of registered evacuation centres</p>
+                    </div>
+
+                    <span class="live-indicator">
+                        <i></i> LIVE DATA
+                    </span>
+
+                </div>
+
+
+                <div class="admin-stat-grid">
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon navy">⌂</span>
+                            <span class="admin-stat-tag">CENTRES</span>
+                        </div>
+
+                        <p>Total Centres</p>
+                        <h3 id="totalCentres">—</h3>
+                        <small>Registered in DANA</small>
+
+                    </article>
+
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon green">✓</span>
+                            <span class="admin-stat-tag">APPROVED</span>
+                        </div>
+
+                        <p>Approved Centres</p>
+                        <h3 id="approvedCentres">—</h3>
+                        <small>Active approved centres</small>
+
+                    </article>
+
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon amber">◷</span>
+                            <span class="admin-stat-tag">PENDING</span>
+                        </div>
+
+                        <p>Pending Centres</p>
+                        <h3 id="pendingCentres">—</h3>
+                        <small>Awaiting approval</small>
+
+                    </article>
+
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon cyan">♙</span>
+                            <span class="admin-stat-tag">COMMUNITY</span>
+                        </div>
+
+                        <p>Total Evacuees</p>
+                        <h3 id="totalCentreEvacuees">—</h3>
+                        <small>Across registered centres</small>
+
+                    </article>
+
+                </div>
+
+
+                <!-- CENTRE DIRECTORY -->
+                <section class="admin-panel">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <span class="admin-panel-kicker">
+                                CENTRE DIRECTORY
+                            </span>
+
+                            <h2>Registered Evacuation Centres</h2>
+
+                            <p>
+                                Search, review and manage evacuation centre records.
+                            </p>
+                        </div>
+
+                        <button type="button" id="addCentreBtn" class="admin-primary-btn">
+                            + Add Centre
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH AND FILTERS -->
+                    <div class="admin-filter-row">
+
+                        <input type="search" id="centreSearch" placeholder="Search centre name or location..."
+                            aria-label="Search evacuation centres">
+
+                        <select id="centreStatusFilter" aria-label="Filter by approval status">
+
+                            <option value="all">All Status</option>
+                            <option value="approved">Approved</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+
+                        </select>
+
+                        <select id="centreCapacityFilter" aria-label="Filter by occupancy">
+
+                            <option value="all">All Occupancy</option>
+                            <option value="available">Available Capacity</option>
+                            <option value="full">Full Capacity</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+                    <div class="admin-table-wrapper">
+
+                        <table class="admin-data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Centre Name</th>
+                                    <th>Location</th>
+                                    <th>Capacity</th>
+                                    <th>Current Evacuees</th>
+                                    <th>PPS Manager</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="centresTableBody">
+
+                                <tr>
+                                    <td colspan="7">
+                                        Loading evacuation centres...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- TABLE FOOTER -->
+                    <div class="admin-table-footer">
+
+                        <span id="centresResultCount">
+                            Showing 0 centres
+                        </span>
+
+                        <div class="admin-pagination" id="centresPagination">
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="admin-footer">
+
+                    DANA — Disaster Aid Coordination and
+                    Need-Based Crowdfunding System
+
+                    <span>ADMINISTRATOR ACCESS</span>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT CENTRE MODAL -->
+    <div class="admin-modal-overlay" id="centreFormModal" hidden>
+
+        <div class="admin-modal">
+
+            <div class="admin-modal-header">
+
+                <div>
+                    <h2 id="centreModalTitle">Add Evacuation Centre</h2>
+
+                    <p>
+                        Enter the evacuation centre information below.
+                    </p>
+                </div>
+
+                <button type="button" class="admin-modal-close" id="closeCentreModal" aria-label="Close modal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="centreForm">
+
+                <input type="hidden" id="centreDocumentId">
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-form-group">
+
+                        <label for="centreName">
+                            Centre Name *
+                        </label>
+
+                        <input type="text" id="centreName" required placeholder="Enter centre name">
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="centreLocation">
+                            Location / Address *
+                        </label>
+
+                        <input type="text" id="centreLocation" required placeholder="Enter centre location">
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="centreCapacity">Maximum Capacity</label>
+
+                        <input type="number" id="centreCapacity" min="1" placeholder="Enter maximum capacity">
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="centreManager">
+                            Assigned PPS Manager
+                        </label>
+
+                        <select id="centreManager">
+
+                            <option value="">
+                                Select PPS Manager
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="centreApprovalStatus">
+                            Approval Status
+                        </label>
+
+                        <select id="centreApprovalStatus">
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="centreContact">
+                            Contact Number
+                        </label>
+
+                        <input type="tel" id="centreContact" placeholder="Enter contact number">
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-modal-actions">
+
+                    <button type="button" id="cancelCentreForm" class="admin-secondary-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="saveCentreBtn" class="admin-primary-btn">
+                        Save Centre
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- CENTRE DETAILS MODAL -->
+    <div class="admin-modal-overlay" id="centreDetailsModal" hidden>
+
+        <div class="admin-modal">
+
+            <div class="admin-modal-header">
+
+                <div>
+                    <h2>Centre Details</h2>
+                    <p>Review evacuation centre information.</p>
+                </div>
+
+                <button type="button" class="admin-modal-close" id="closeCentreDetails" aria-label="Close modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="centreDetailsContent">
+                <!-- Details will be populated by JavaScript -->
+            </div>
+
+            <div class="admin-modal-actions">
+
+                <button type="button" class="admin-secondary-btn" id="closeCentreDetailsBtn">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="admin-modal-overlay" id="deleteCentreModal" hidden>
+
+        <div class="admin-modal admin-confirm-modal">
+
+            <div class="admin-modal-header">
+
+                <div>
+                    <h2>Confirm Centre Deactivation</h2>
+
+                    <p>
+                        Are you sure you want to deactivate this centre?
+                    </p>
+                </div>
+
+            </div>
+
+            <p id="deleteCentreMessage">
+                This action requires confirmation.
+            </p>
+
+            <div class="admin-modal-actions">
+
+                <button type="button" id="cancelDeleteCentre" class="admin-secondary-btn">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirmDeleteCentre" class="admin-danger-btn">
+                    Confirm
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/admin-centres.js"></script>
+
+</body>
+
+</html>

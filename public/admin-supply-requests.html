@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supply Requests | DANA Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="admin-dashboard.html">DANA<span>.</span><small>ADMIN CONTROL</small></a>
+    <div class="admin-security-label"><span class="security-dot"></span> SECURE ADMIN AREA</div>
+    <nav class="admin-navigation" aria-label="Admin navigation">
+      <p class="admin-nav-label">COMMAND CENTRE</p>
+      <a class="admin-nav-link" href="admin-dashboard.html"><span>▦</span> System Overview</a>
+      <p class="admin-nav-label">MANAGEMENT</p>
+      <a class="admin-nav-link" href="admin-centres.html"><span>⌂</span> Evacuation Centres</a>
+      <a class="admin-nav-link" href="admin-managers.html"><span>♙</span> PPS Managers</a>
+      <a class="admin-nav-link" href="admin-approvals.html"><span>✓</span> Centre Approvals <b id="approvalNavCount">—</b></a>
+      <p class="admin-nav-label">MONITORING</p>
+                <a class="admin-nav-link active" href="admin-supply-requests.html" aria-current="page"><span>▤</span> Supply Requests</a>
+      <a class="admin-nav-link" href="admin-donations.html"><span>♡</span> Donation Overview</a>
+      <a class="admin-nav-link" href="admin-fulfilment.html"><span>⇄</span> Fulfilment Tracking</a>
+      <a class="admin-nav-link" href="admin-activity.html"><span>◷</span> System Activity</a>
+      <p class="admin-nav-label">ACCOUNT</p>
+      <a class="admin-nav-link" href="admin-settings.html"><span>⚙</span> Admin Settings</a>
+    </nav>
+    <div class="admin-sidebar-bottom">
+      <div class="admin-account">
+        <div class="admin-avatar" id="adminAvatar">A</div>
+        <div class="admin-account-copy"><strong id="adminName">Administrator</strong><small>System Administrator</small></div>
+      </div>
+      <button class="admin-logout" id="adminLogoutBtn" type="button">↪ &nbsp; Log Out</button>
+    </div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div><p>DANA DISASTER AID COORDINATION SYSTEM</p><h2>Supply Requests</h2></div>
+      <div class="admin-top-actions"><span class="admin-control-chip"><span>◆</span> ADMIN CONTROL</span><div class="admin-top-avatar" id="adminTopAvatar">A</div></div>
+    </header>
+    <section class="admin-content">
+      <div class="admin-welcome-row">
+        <div class="admin-welcome">
+          <p class="admin-eyebrow">MONITORING / SUPPLY REQUESTS</p>
+          <h1>Supply Request Management</h1>
+          <p>Review resource needs submitted by PPS Managers across evacuation centres.</p>
+        </div>
+        <div class="system-status"><span class="status-pulse"></span><div><strong>ADMIN SESSION</strong><small id="sessionStatus">Checking access...</small></div></div>
+      </div>
+      <div class="admin-alert" id="supplyRequestsAlert" role="status" hidden></div>
+      <div class="admin-section-heading">
+        <div><h2>Request Overview</h2><p>Live summary of submitted supply requests</p></div>
+        <span class="live-indicator"><i></i> LIVE DATA</span>
+      </div>
+      <div class="admin-stat-grid">
+        <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon navy">▤</span><span class="admin-stat-tag">TOTAL</span></div><p>Total Requests</p><h3 id="totalRequests">0</h3><small>All submitted requests</small></article>
+        <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon amber">◷</span><span class="admin-stat-tag">PENDING</span></div><p>Pending Requests</p><h3 id="pendingRequests">0</h3><small>Awaiting contributions</small></article>
+        <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon cyan">◒</span><span class="admin-stat-tag">PART-FUNDED</span></div><p>Partially Funded</p><h3 id="partialRequests">0</h3><small>Some quantity funded</small></article>
+        <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon green">✓</span><span class="admin-stat-tag">FULFILLED</span></div><p>Fulfilled Requests</p><h3 id="fulfilledRequests">0</h3><small>Funding target reached</small></article>
+      </div>
+      <section class="admin-panel">
+        <div class="admin-panel-heading"><div><h2>All Supply Requests</h2><p>Search and filter requests by item, centre or status.</p></div></div>
+        <div class="admin-filter-row">
+          <input id="requestSearch" type="search" placeholder="Search item or centre..." aria-label="Search item or centre">
+          <select id="requestCentreFilter" aria-label="Filter by centre"><option value="all">All Evacuation Centres</option></select>
+          <select id="requestStatusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option><option value="pending">Pending</option><option value="partially funded">Partially Funded</option><option value="fulfilled">Fulfilled</option>
+          </select>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-data-table admin-supply-table">
+            <thead><tr><th>Supply Item</th><th>Evacuation Centre</th><th>Quantity Needed</th><th>Price / Unit</th><th>Estimated Cost</th><th>Quantity Funded</th><th>Progress</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="supplyRequestsTableBody"><tr><td colspan="9">Loading supply requests...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="admin-table-footer"><span id="requestResultCount">0 requests</span></div>
+      </section>
+      <footer class="admin-footer"><span>DANA Disaster Aid Coordination System</span><span>Supply Request Monitoring</span></footer>
+    </section>
+  </main>
+</div>
+<div class="admin-modal-overlay" id="requestDetailsModal" hidden>
+  <div class="admin-modal">
+    <div class="admin-modal-header"><div><p class="admin-eyebrow">SUPPLY REQUEST RECORD</p><h2>Request Details</h2></div><button type="button" class="admin-modal-close" id="closeRequestModal">×</button></div>
+    <div id="requestDetailsContent"></div>
+    <div class="admin-modal-actions"><button type="button" class="admin-btn-secondary" id="closeRequestDetailsBtn">Close</button></div>
+  </div>
+</div>
+<script type="module" src="js/admin-supply-requests.js"></script>
+</body>
+</html>

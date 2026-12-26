@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Support a Request | DANA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .payment-receipt {
+            background: #ffffff;
+            border: 1px solid #d7e5e9;
+            border-radius: 14px;
+            padding: 24px;
+            margin: 24px 0;
+            color: #173b4a;
+            text-align: left;
+        }
+
+        .receipt-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #0b9fb2;
+        }
+
+        .receipt-brand strong {
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .receipt-brand strong span {
+            color: #0b9fb2;
+        }
+
+        .receipt-brand small {
+            color: #64808d;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .receipt-title {
+            padding: 18px 0 10px;
+        }
+
+        .receipt-title h3 {
+            margin: 0 0 6px;
+            color: #173b4a;
+        }
+
+        .receipt-title p,
+        .receipt-disclaimer {
+            color: #617b87;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .receipt-details {
+            display: grid;
+            gap: 0;
+        }
+
+        .receipt-details {
+            display: block;
+            width: 100%;
+        }
+
+        .receipt-details>div {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+            align-items: start;
+            gap: 16px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5eef1;
+        }
+
+        .receipt-details span {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        .receipt-details strong {
+            min-width: 0;
+            text-align: right;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        .receipt-details .receipt-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px;
+            background: #eaf9fb;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        .receipt-details span {
+            color: #617b87;
+        }
+
+        .receipt-details strong {
+            color: #173b4a;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .receipt-details .receipt-total {
+            margin-top: 8px;
+            padding: 16px;
+            background: #eaf9fb;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        .receipt-total strong {
+            color: #079db0;
+            font-size: 21px;
+        }
+
+        .receipt-disclaimer {
+            margin: 18px 0;
+            padding: 12px;
+            background: #fff8e8;
+            border: 1px solid #f0dfb7;
+            border-radius: 8px;
+            color: #725b2d;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 16mm;
+            }
+
+            body * {
+                visibility: hidden !important;
+            }
+
+            #paymentReceipt,
+            #paymentReceipt * {
+                visibility: visible !important;
+            }
+
+            #paymentReceipt {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                color: #173b4a !important;
+                background: #ffffff !important;
+            }
+
+            #paymentReceipt .no-print {
+                display: none !important;
+            }
+
+            #paymentReceipt .receipt-disclaimer {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                DANA<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="donor-dashboard.html">Dashboard</a>
+                <a href="index.html">Home</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="profile.html" class="profile-nav-link" id="navProfileLink" title="My Profile"
+                    aria-label="My Profile" hidden>
+                    <span id="navProfileAvatar">👤</span>
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="donation-container">
+
+        <!-- PAGE HEADING -->
+        <section class="donation-heading">
+
+            <span class="eyebrow">COMMUNITY SUPPORT</span>
+
+            <h1>Support a Supply Request</h1>
+
+            <p>
+                Your contribution helps provide essential
+                supplies to communities affected by disasters.
+            </p>
+
+        </section>
+
+        <!-- DONATION CARD -->
+        <section class="donation-card">
+
+            <!-- SELECTED REQUEST -->
+            <div class="donation-item">
+
+                <span class="eyebrow">SELECTED REQUEST</span>
+
+                <h2 id="donationItemName">Loading item...</h2>
+
+                <p id="donationCategory">Loading category...</p>
+
+                <div class="donation-info">
+
+                    <div>
+                        <strong id="quantityNeeded">-</strong>
+                        <span>Quantity Needed</span>
+                    </div>
+
+                    <div>
+                        <strong id="quantityFunded">-</strong>
+                        <span>Quantity Funded</span>
+                    </div>
+
+                    <div>
+                        <strong id="quantityRemaining">-</strong>
+                        <span>Remaining</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CONTRIBUTION SECTION -->
+            <div class="donation-form-section">
+
+                <h2>Your Contribution</h2>
+
+                <!-- STEP 1: DONATION FORM -->
+                <form id="donationForm">
+
+                    <label for="donationQuantity">
+                        Quantity to Support
+                    </label>
+
+                    <input type="number" id="donationQuantity" min="1" step="1" value="1" required>
+
+                    <p class="donation-note">
+                        This is a simulated donation.
+                        No real money will be charged.
+                    </p>
+
+
+                    <div class="anonymous-donation-option">
+                        <label class="anonymous-checkbox">
+                            <input type="checkbox" id="anonymousDonation">
+                            <span>
+                                <strong>Donate Anonymously</strong>
+                                <small>
+                                    Hide my name from public donor displays.
+                                    DANA will still keep my identity in its private records.
+                                </small>
+                            </span>
+                        </label>
+                    </div>
+
+
+                    <div class="donation-total">
+                        <span>Simulated Contribution</span>
+                        <strong id="donationTotal">RM 0.00</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="donationButton">
+                        Continue
+                    </button>
+
+                    <p id="donationMessage" class="auth-message"></p>
+
+                </form>
+
+                <!-- STEP 2: DONATION CONFIRMATION -->
+                <div class="donation-confirmation" id="donationConfirmation" hidden>
+
+                    <div class="confirmation-heading">
+
+                        <span class="eyebrow">
+                            REVIEW YOUR CONTRIBUTION
+                        </span>
+
+                        <h2>Confirm Your Donation</h2>
+
+                        <p>
+                            Please review your selected contribution
+                            before confirming.
+                        </p>
+
+                    </div>
+
+                    <div class="confirmation-details">
+
+                        <div>
+                            <span>Selected Item</span>
+                            <strong id="confirmItemName">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Quantity</span>
+                            <strong id="confirmQuantity">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Contribution Amount</span>
+                            <strong id="confirmAmount">RM 0.00</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="donation-note">
+                        This is a simulated donation.
+                        No real money will be charged.
+                    </p>
+
+                    <button type="button" class="btn btn-primary" id="confirmDonationButton">
+                        Confirm Donation
+                    </button>
+
+                    <button type="button" class="btn btn-outline" id="backToDonationButton">
+                        Back to Edit
+                    </button>
+
+                    <p id="confirmationMessage" class="auth-message"></p>
+
+                </div>
+
+                <!-- STEP 3: SIMULATED PAYMENT TERMINAL -->
+                <!-- IMPORTANT: This is outside donationConfirmation -->
+
+                <div class="payment-terminal" id="paymentTerminal" hidden>
+
+                    <div class="payment-terminal-header">
+
+                        <span class="eyebrow">
+                            DANA SECURE CHECKOUT
+                        </span>
+
+                        <h2>Choose Payment Method</h2>
+
+                        <p>
+                            Select your preferred simulated payment method.
+                        </p>
+
+                    </div>
+
+                    <div class="payment-summary">
+
+                        <span>Total Contribution</span>
+
+                        <strong id="paymentTotal">RM 0.00</strong>
+
+                    </div>
+
+                    <!-- PAYMENT OPTIONS -->
+                    <div class="payment-methods">
+
+                        <label class="payment-method">
+
+                            <input type="radio" name="paymentMethod" value="FPX Banking">
+
+                            <span class="payment-method-icon">🏦</span>
+
+                            <span>
+                                <strong>FPX Banking</strong>
+                                <small>Online banking</small>
+                            </span>
+
+                        </label>
+
+                        <label class="payment-method">
+
+                            <input type="radio" name="paymentMethod" value="Credit / Debit Card">
+
+                            <span class="payment-method-icon">💳</span>
+
+                            <span>
+                                <strong>Credit / Debit Card</strong>
+                                <small>Simulated card payment</small>
+                            </span>
+
+                        </label>
+
+                        <label class="payment-method">
+
+                            <input type="radio" name="paymentMethod" value="E-Wallet">
+
+                            <span class="payment-method-icon">📱</span>
+
+                            <span>
+                                <strong>E-Wallet</strong>
+                                <small>Digital wallet simulation</small>
+                            </span>
+
+                        </label>
+
+                        <label class="payment-method">
+
+                            <input type="radio" name="paymentMethod" value="QR Payment">
+
+                            <span class="payment-method-icon">▦</span>
+
+                            <span>
+                                <strong>QR Payment</strong>
+                                <small>Simulated QR checkout</small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <!-- SELECTED PAYMENT DETAILS -->
+                    <div class="payment-method-details" id="paymentMethodDetails" hidden>
+
+                        <h3 id="paymentMethodTitle">
+                            Payment Details
+                        </h3>
+
+                        <p id="paymentMethodDescription">
+                            Select a payment method to continue.
+                        </p>
+
+                    </div>
+
+                    <p class="donation-note">
+                        DEMO MODE: This terminal does not connect
+                        to real banks, cards or e-wallet providers.
+                        No real money will be charged.
+                    </p>
+
+                    <button type="button" class="btn btn-primary" id="payNowButton" disabled>
+                        Proceed to Simulated Payment
+                    </button>
+
+                    <button type="button" class="btn btn-outline" id="backToConfirmationButton">
+                        Back to Review
+                    </button>
+
+                    <p id="paymentMessage" class="auth-message"></p>
+
+                </div>
+
+                <!-- STEP 4: PAYMENT SUCCESS -->
+                <!-- IMPORTANT: Also outside donationConfirmation -->
+
+                <div class="payment-success" id="paymentSuccess" hidden>
+
+                    <div class="payment-success-icon">✓</div>
+
+                    <span class="eyebrow">
+                        PAYMENT SUCCESSFUL
+                    </span>
+
+                    <h2>Thank You for Your Contribution!</h2>
+
+                    <p id="paymentSuccessDescription">
+                        Your simulated payment was successful.
+                    </p>
+
+                    <!-- PRINTABLE SIMULATED CONTRIBUTION RECEIPT -->
+                    <div class="payment-receipt" id="paymentReceipt">
+
+                        <div class="receipt-brand">
+                            <strong>DANA<span>.</span></strong>
+                            <small>DISASTER AID COORDINATION SYSTEM</small>
+                        </div>
+
+                        <div class="receipt-title">
+                            <h3>Simulated Contribution Receipt</h3>
+                            <p>This document records a simulated contribution in the DANA system.</p>
+                        </div>
+
+                        <div class="receipt-details">
+
+                            <div>
+                                <span>Transaction Reference</span>
+                                <strong id="receiptReference">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Date</span>
+                                <strong id="receiptDate">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Donor</span>
+                                <strong id="receiptDonor">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Evacuation Centre</span>
+                                <strong id="receiptCentre">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Supply Item</span>
+                                <strong id="receiptItem">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Quantity</span>
+                                <strong id="receiptQuantity">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Payment Method (Simulation)</span>
+                                <strong id="receiptMethod">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Donation Status</span>
+                                <strong id="receiptStatus">Funded</strong>
+                            </div>
+
+                            <div class="receipt-total">
+                                <span>Simulated Contribution</span>
+                                <strong id="receiptAmount">RM 0.00</strong>
+                            </div>
+
+                        </div>
+
+                        <p class="receipt-disclaimer">
+                            IMPORTANT: No real payment was processed and no money was collected.
+                            This is a system-generated simulated contribution record only.
+                            It is not an actual payment receipt, proof of funds transferred,
+                            or a tax-deductible donation receipt.
+                        </p>
+
+                        <button type="button" class="btn btn-primary no-print" id="printReceiptButton">
+                            Print / Save as PDF
+                        </button>
+
+                    </div>
+
+                    <a href="donation-history.html" class="btn btn-primary no-print">
+                        View Donation History
+                    </a>
+
+                    <a href="donor-dashboard.html" class="btn btn-outline no-print">
+                        Return to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/donation.js"></script>
+    <script type="module" src="js/nav-auth.js"></script>
+
+</body>
+
+</html>

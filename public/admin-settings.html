@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Settings | DANA Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="admin-dashboard.html">
+      DANA<span>.</span>
+      <small>ADMIN CONTROL</small>
+    </a>
+
+    <div class="admin-security-label">
+      <span class="security-dot"></span>
+      SECURE ADMIN AREA
+    </div>
+
+    <nav class="admin-navigation" aria-label="Admin navigation">
+      <p class="admin-nav-label">COMMAND CENTRE</p>
+      <a class="admin-nav-link" href="admin-dashboard.html"><span>▦</span> System Overview</a>
+
+      <p class="admin-nav-label">MANAGEMENT</p>
+      <a class="admin-nav-link" href="admin-centres.html"><span>⌂</span> Evacuation Centres</a>
+      <a class="admin-nav-link" href="admin-managers.html"><span>♙</span> PPS Managers</a>
+      <a class="admin-nav-link" href="admin-approvals.html"><span>✓</span> Centre Approvals <b id="approvalNavCount">—</b></a>
+      <p class="admin-nav-label">MONITORING</p>
+                <a class="admin-nav-link" href="admin-supply-requests.html"><span>▤</span> Supply Requests</a>
+      <a class="admin-nav-link" href="admin-donations.html"><span>♡</span> Donation Overview</a>
+      <a class="admin-nav-link" href="admin-fulfilment.html"><span>⇄</span> Fulfilment Tracking</a>
+      <a class="admin-nav-link" href="admin-activity.html"><span>◷</span> System Activity</a>
+
+      <p class="admin-nav-label">ACCOUNT</p>
+      <a class="admin-nav-link active" href="admin-settings.html" aria-current="page"><span>⚙</span> Admin Settings</a>
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <div class="admin-account">
+        <div class="admin-avatar" id="adminAvatar">A</div>
+        <div class="admin-account-copy">
+          <strong id="adminSidebarName">Administrator</strong>
+          <small>System Administrator</small>
+        </div>
+      </div>
+      <button class="admin-logout" id="adminLogoutBtn" type="button">↪ &nbsp; Log Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <header class="admin-topbar">
+      <div>
+        <p>DANA DISASTER AID COORDINATION SYSTEM</p>
+        <h2>Admin Settings</h2>
+      </div>
+      <div class="admin-top-actions">
+        <span class="admin-control-chip"><span>◆</span> ADMIN CONTROL</span>
+        <div class="admin-top-avatar" id="adminTopAvatar">A</div>
+      </div>
+    </header>
+
+    <section class="admin-content">
+
+      <!-- PAGE INTRODUCTION -->
+      <div class="admin-welcome-row">
+        <div class="admin-welcome">
+          <p class="admin-eyebrow">ACCOUNT / ADMIN SETTINGS</p>
+          <h1>Admin Settings</h1>
+          <p>Manage your administrator profile, password security and system preferences.</p>
+        </div>
+        <div class="system-status">
+          <span class="status-pulse"></span>
+          <div>
+            <strong>ADMIN SESSION</strong>
+            <small id="sessionStatus">Checking access...</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-alert" id="settingsAlert" role="status" hidden></div>
+
+      <!-- PROFILE SETTINGS -->
+      <section class="admin-panel admin-settings-panel">
+
+        <div class="admin-panel-heading">
+          <div>
+            <h2>Administrator Profile</h2>
+            <p>View and update your administrator account information.</p>
+          </div>
+        </div>
+
+        <form id="adminProfileForm">
+
+          <div class="admin-form-grid">
+
+            <div class="admin-form-group">
+              <label for="adminName">Full Name</label>
+              <input
+                type="text"
+                id="adminName"
+                name="adminName"
+                placeholder="Administrator name"
+                required
+              >
+            </div>
+
+            <div class="admin-form-group">
+              <label for="adminEmail">Email Address</label>
+              <input
+                type="email"
+                id="adminEmail"
+                name="adminEmail"
+                placeholder="admin@example.com"
+                disabled
+              >
+              <small>Email is managed through the authentication account.</small>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="adminPhone">Contact Number</label>
+              <input
+                type="tel"
+                id="adminPhone"
+                name="adminPhone"
+                placeholder="Enter contact number"
+              >
+            </div>
+
+            <div class="admin-form-group">
+              <label for="adminRole">Account Role</label>
+              <input
+                type="text"
+                id="adminRole"
+                name="adminRole"
+                value="System Administrator"
+                disabled
+              >
+            </div>
+
+          </div>
+
+          <div class="admin-modal-actions">
+            <button type="submit" class="admin-primary-btn" id="saveAdminProfileBtn">
+              Save Profile Changes
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- PASSWORD AND SECURITY -->
+      <section class="admin-panel admin-settings-panel">
+
+        <div class="admin-panel-heading">
+          <div>
+            <h2>Password & Security</h2>
+            <p>Manage your account password and security preferences.</p>
+          </div>
+        </div>
+
+        <form id="adminPasswordForm">
+
+          <div class="admin-form-grid">
+
+            <div class="admin-form-group">
+              <label for="currentPassword">Current Password</label>
+              <input
+                type="password"
+                id="currentPassword"
+                name="currentPassword"
+                placeholder="Enter current password"
+                autocomplete="current-password"
+              >
+            </div>
+
+            <div class="admin-form-group">
+              <label for="newPassword">New Password</label>
+              <input
+                type="password"
+                id="newPassword"
+                name="newPassword"
+                placeholder="Enter new password"
+                autocomplete="new-password"
+              >
+            </div>
+
+            <div class="admin-form-group">
+              <label for="confirmNewPassword">Confirm New Password</label>
+              <input
+                type="password"
+                id="confirmNewPassword"
+                name="confirmNewPassword"
+                placeholder="Confirm new password"
+                autocomplete="new-password"
+              >
+            </div>
+
+          </div>
+
+          <div class="admin-modal-actions">
+            <button type="submit" class="admin-primary-btn" id="changeAdminPasswordBtn">
+              Update Password
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- NOTIFICATION PREFERENCES -->
+      <section class="admin-panel admin-settings-panel">
+
+        <div class="admin-panel-heading">
+          <div>
+            <h2>Notification Preferences</h2>
+            <p>Choose which system notifications you would like to receive.</p>
+          </div>
+        </div>
+
+        <form id="adminNotificationForm">
+
+          <div class="admin-settings-option">
+            <div>
+              <strong>New Centre Submissions</strong>
+              <p>Receive notifications when a new evacuation centre is submitted.</p>
+            </div>
+            <label class="admin-toggle">
+              <input type="checkbox" id="notifyCentreSubmissions" checked>
+              <span>Enable</span>
+            </label>
+          </div>
+
+          <div class="admin-settings-option">
+            <div>
+              <strong>Pending Donation Verification</strong>
+              <p>Receive notifications when donations require verification.</p>
+            </div>
+            <label class="admin-toggle">
+              <input type="checkbox" id="notifyPendingDonations" checked>
+              <span>Enable</span>
+            </label>
+          </div>
+
+          <div class="admin-settings-option">
+            <div>
+              <strong>Fulfilment Updates</strong>
+              <p>Receive updates when donated goods are dispatched or received.</p>
+            </div>
+            <label class="admin-toggle">
+              <input type="checkbox" id="notifyFulfilmentUpdates" checked>
+              <span>Enable</span>
+            </label>
+          </div>
+
+          <div class="admin-settings-option">
+            <div>
+              <strong>PPS Manager Account Updates</strong>
+              <p>Receive notifications about manager registration and account status.</p>
+            </div>
+            <label class="admin-toggle">
+              <input type="checkbox" id="notifyManagerUpdates" checked>
+              <span>Enable</span>
+            </label>
+          </div>
+
+          <div class="admin-modal-actions">
+            <button type="submit" class="admin-primary-btn" id="saveNotificationBtn">
+              Save Preferences
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- SYSTEM INFORMATION -->
+      <section class="admin-panel admin-settings-panel">
+
+        <div class="admin-panel-heading">
+          <div>
+            <h2>System Information</h2>
+            <p>General information about the DANA platform.</p>
+          </div>
+        </div>
+
+        <div class="admin-system-info">
+
+          <div>
+            <span>Platform Name</span>
+            <strong>DANA Disaster Aid Coordination System</strong>
+          </div>
+
+          <div>
+            <span>Portal</span>
+            <strong>Administrator Portal</strong>
+          </div>
+
+          <div>
+            <span>System Version</span>
+            <strong id="systemVersion">1.0.0</strong>
+          </div>
+
+          <div>
+            <span>Database Service</span>
+            <strong>Firebase / Firestore</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ACCOUNT ACTIONS -->
+      <section class="admin-panel admin-settings-panel">
+
+        <div class="admin-panel-heading">
+          <div>
+            <h2>Account Actions</h2>
+            <p>Manage your administrator session.</p>
+          </div>
+        </div>
+
+        <div class="admin-settings-option">
+          <div>
+            <strong>Log Out</strong>
+            <p>Securely sign out from the DANA Administrator Portal.</p>
+          </div>
+          <button type="button" class="admin-danger-btn" id="settingsLogoutBtn">
+            Log Out
+          </button>
+        </div>
+
+      </section>
+
+      <footer class="admin-footer">
+        <span>DANA Disaster Aid Coordination System</span>
+        <span>Administrator Settings</span>
+      </footer>
+
+    </section>
+  </main>
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="admin-modal-overlay" id="adminLogoutModal" hidden>
+
+  <div class="admin-modal">
+
+    <div class="admin-modal-header">
+      <div>
+        <p class="admin-eyebrow">ACCOUNT SECURITY</p>
+        <h2>Confirm Logout</h2>
+      </div>
+      <button type="button" class="admin-modal-close" id="closeAdminLogoutModal">×</button>
+    </div>
+
+    <p>Are you sure you want to log out of the DANA Administrator Portal?</p>
+
+    <div class="admin-modal-actions">
+      <button type="button" class="admin-secondary-btn" id="cancelAdminLogout">
+        Cancel
+      </button>
+      <button type="button" class="admin-danger-btn" id="confirmAdminLogout">
+        Confirm Logout
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script type="module" src="js/admin-settings.js"></script>
+
+</body>
+</html>

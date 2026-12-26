@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | DANA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="donor-dashboard.html" class="logo">
+                DANA<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="donor-dashboard.html" id="navDashboardLink">
+                    My Dashboard
+                </a>
+
+                <a href="evacuation-centres.html" id="navCentresLink">
+                    Evacuation Centres
+                </a>
+
+                <a href="donation-history.html" id="navHistoryLink">
+                    Donation History
+                </a>
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="profile.html" class="profile-nav-link" id="navProfileLink" title="My Profile"
+                    aria-label="My Profile">
+                    <span id="navProfileAvatar">👤</span>
+                </a>
+
+                <a href="#" id="navLogoutLink" class="login-link">
+                    Log Out
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="profile-page">
+        <section class="profile-header">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account settings.</p>
+        </section>
+
+        <section class="profile-card">
+
+            <div class="profile-avatar-section">
+                <div id="profileAvatar" class="profile-avatar">DA</div>
+                <h2 id="profileDisplayName">Loading profile...</h2>
+                <p id="profileEmail"></p>
+            </div>
+
+            <form id="profileForm">
+
+                <h3>Personal Information</h3>
+
+                <label for="displayName">Full Name</label>
+                <input type="text" id="displayName" required>
+
+                <label>Email Address</label>
+                <input type="email" id="email" disabled>
+                <small>Email changes will be handled separately.</small>
+
+
+                <h3>Choose Your Avatar</h3>
+                <p>Select your favourite avatar for your DANA account.</p>
+
+                <div class="avatar-category">
+                    <h4>👤 People</h4>
+                    <div class="avatar-options">
+                        <button type="button" class="avatar-option selected" data-avatar="avatar-1">👤</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-2">👩🏻</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-3">👨🏻</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-4">👩🏽</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-5">👨🏽</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-6">🧑‍🦱</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-7">👩‍🦰</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-8">👨‍🦱</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-9">🧕</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-10">👳‍♀️</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-11">👳</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-12">👩🏾</button>
+                    </div>
+                </div>
+
+                <div class="avatar-category">
+                    <h4>🍓 Fruits & Vegetables</h4>
+                    <div class="avatar-options">
+                        <button type="button" class="avatar-option" data-avatar="avatar-13">🍎</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-14">🍓</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-15">🍊</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-16">🍉</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-17">🍍</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-18">🥑</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-19">🥕</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-20">🌽</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-21">🥦</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-22">🍅</button>
+                    </div>
+                </div>
+
+                <div class="avatar-category">
+                    <h4>🐾 Animals</h4>
+                    <div class="avatar-options">
+                        <button type="button" class="avatar-option" data-avatar="avatar-23">🐱</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-24">🐶</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-25">🐰</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-26">🐼</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-27">🦊</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-28">🐻</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-29">🐸</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-30">🐧</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-31">🦋</button>
+                        <button type="button" class="avatar-option" data-avatar="avatar-32">🐨</button>
+                    </div>
+                </div>
+
+
+                <button type="submit" class="profile-save-btn">
+                    Save Changes
+                </button>
+
+
+                <p id="profileMessage"></p>
+
+            </form>
+
+            <!-- ACCOUNT SECURITY -->
+            <div class="profile-security">
+
+                <h3>Account Security</h3>
+                <p>Update your email address or password.</p>
+
+                <form id="securityForm">
+
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" placeholder="Enter your current password" required>
+
+                    <label for="newEmail">New Email Address</label>
+                    <input type="email" id="newEmail" placeholder="Enter your new email address">
+
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter your new password">
+
+                    <small>
+                        Leave the email or password field empty if you do not want to change it.
+                        New passwords must contain at least 6 characters.
+                    </small>
+
+                    <button type="submit" class="profile-save-btn">
+                        Update Account
+                    </button>
+
+                    <p id="securityMessage"></p>
+
+                </form>
+            </div>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="js/profile.js"></script>
+    <script type="module" src="js/nav-auth.js"></script>
+
+</body>
+
+</html>

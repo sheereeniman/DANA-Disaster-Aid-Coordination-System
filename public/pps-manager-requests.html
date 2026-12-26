@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supply Requests | DANA PPS Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pps-manager.css">
+  <style>
+    .request-context {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 20px
+    }
+
+    .request-context span {
+      font-size: 13px;
+      color: #55717e;
+      background: #fff;
+      border: 1px solid #dce9ed;
+      border-radius: 9px;
+      padding: 9px 12px
+    }
+
+    .request-filters {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(180px, 260px) minmax(150px, 200px);
+      gap: 12px;
+      margin: 20px 0
+    }
+
+    .request-filters input,
+    .request-filters select {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box
+    }
+
+    .request-unit-note {
+      font-size: 12px;
+      color: #718995;
+      margin-top: 5px
+    }
+
+    .request-record-count {
+      font-size: 13px;
+      color: #718995;
+      margin: 10px 0
+    }
+
+    .request-error {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #fff0f0;
+      color: #a83232;
+      margin: 14px 0
+    }
+
+    .request-success {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #eaf8ef;
+      color: #176b3c;
+      margin: 14px 0
+    }
+
+    .request-modal[hidden] {
+      display: none !important
+    }
+
+    .request-modal-content {
+      max-height: 90vh;
+      overflow-y: auto
+    }
+
+    .request-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .request-form-grid .full {
+      grid-column: 1/-1
+    }
+
+    .request-form-grid label {
+      display: block;
+      font-weight: 600;
+      margin: 10px 0 6px
+    }
+
+    .request-form-grid input,
+    .request-form-grid select,
+    .request-form-grid textarea {
+      box-sizing: border-box;
+      width: 100%
+    }
+
+    @media(max-width:760px) {
+      .request-filters {
+        grid-template-columns: 1fr
+      }
+
+      .request-form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .request-form-grid .full {
+        grid-column: auto
+      }
+    }
+
+    .manager-assignment-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #fff;
+      border: 1px solid #dce9ee;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 0 0 26px;
+      box-shadow: 0 5px 18px rgba(20, 70, 90, .04)
+    }
+
+    .assignment-banner-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .assignment-banner-eyebrow {
+      color: #079caf;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px
+    }
+
+    .assignment-banner-copy strong {
+      color: #173f52;
+      font-size: 15px
+    }
+
+    .assignment-banner-copy small {
+      color: #718b98;
+      font-size: 12px
+    }
+
+    .assignment-centre-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #31566a;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .assignment-centre-control select {
+      min-width: 220px;
+      padding: 11px 34px 11px 13px;
+      border: 1px solid #d6e5eb;
+      border-radius: 9px;
+      background: #fff;
+      color: #31566a;
+      font: inherit
+    }
+
+    .request-filters {
+      grid-template-columns: minmax(180px, 1fr) minmax(150px, 220px)
+    }
+
+    @media(max-width:650px) {
+      .manager-assignment-banner {
+        align-items: stretch;
+        flex-direction: column
+      }
+
+      .assignment-centre-control {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 7px
+      }
+
+      .assignment-centre-control select {
+        width: 100%;
+        min-width: 0
+      }
+
+      .request-filters {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .request-modal-content {
+      max-height: 90vh;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    #requestForm {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .request-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 10px;
+      padding-bottom: 10px;
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body class="pps-manager-page">
+  <div class="manager-layout">
+    <aside class="manager-sidebar">
+      <div class="manager-logo">DANA<span>.</span><small>PPS MANAGER</small></div>
+      <nav class="manager-navigation">
+        <p class="sidebar-label">MAIN MENU</p>
+        <a href="pps-manager-dashboard.html" class="manager-nav-link"><span>▦</span> Dashboard</a>
+        <a href="pps-manager-centre.html" class="manager-nav-link"><span>⌂</span> Centre Management</a>
+        <a href="pps-manager-requests.html" class="manager-nav-link active"><span>▤</span> Supply Requests</a>
+        <a href="pps-manager-donations.html" class="manager-nav-link"><span>♡</span> Donations</a>
+        <a href="pps-manager-fulfilment.html" class="manager-nav-link"><span>⇄</span> Fulfilment Tracking</a>
+        <p class="sidebar-label">ACCOUNT</p>
+        <a href="pps-manager-settings.html" class="manager-nav-link"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="manager-sidebar-bottom">
+        <div class="manager-account">
+          <div class="manager-avatar" id="managerAvatar">M</div>
+          <div><strong id="managerName">Loading...</strong><small>PPS Manager</small></div>
+        </div>
+        <button class="manager-logout" id="managerLogout" type="button">Log Out</button>
+      </div>
+    </aside>
+    <main class="manager-main">
+      <header class="manager-topbar">
+        <div>
+          <p>DISASTER AID COORDINATION SYSTEM</p>
+          <h2>Supply Request Management</h2>
+        </div>
+        <div class="manager-top-actions"><span class="demo-label" id="connectionLabel">CONNECTING...</span>
+          <div class="manager-top-avatar" id="managerTopAvatar">M</div>
+        </div>
+      </header>
+      <section class="manager-content">
+        <div class="manager-welcome">
+          <p class="section-eyebrow">CENTRE RESOURCE MANAGEMENT</p>
+          <h1>Supply Requests</h1>
+          <p>Create and manage essential supply requests across all evacuation centres assigned to your account.</p>
+        </div>
+        <div id="requestPageMessage" hidden></div>
+        <section class="manager-assignment-banner manager-centre-highlight"
+          aria-label="Currently selected evacuation centre">
+
+          <div class="assignment-banner-copy">
+            <span class="assignment-banner-eyebrow">CURRENTLY MANAGING</span>
+
+            <h2 id="managerCentreDetail">Loading centre...</h2>
+
+            <strong id="managerCentreSummary">Loading assigned centres...</strong>
+
+            <small>Funding quantities are updated through donor contributions.</small>
+          </div>
+
+          <label class="assignment-centre-control" for="requestCentreFilter">
+            <span>View centre</span>
+            <select id="requestCentreFilter" aria-label="Filter supply requests by evacuation centre">
+              <option value="all">All Assigned Centres</option>
+            </select>
+          </label>
+
+        </section>
+        <div class="manager-stat-grid">
+          <article class="manager-stat-card">
+            <div class="stat-icon requests-icon">▤</div>
+            <p>Total Requests</p>
+            <h2 id="totalRequests">0</h2><small>Across selected centres</small>
+          </article>
+          <article class="manager-stat-card">
+            <div class="stat-icon families-icon">◷</div>
+            <p>Pending / Partially Funded</p>
+            <h2 id="pendingRequests">0</h2><small>Still need funding</small>
+          </article>
+          <article class="manager-stat-card">
+            <div class="stat-icon donations-icon">✓</div>
+            <p>Fulfilled Requests</p>
+            <h2 id="fulfilledRequests">0</h2><small>Fully funded</small>
+          </article>
+        </div>
+        <section class="manager-panel request-management-panel">
+          <div class="request-toolbar">
+            <div>
+              <h3>Supply Requests</h3>
+              <p>Choose a centre to review its resource needs and funding progress.</p>
+            </div><button type="button" class="add-request-button" id="addRequestButton">+ Add New Request</button>
+          </div>
+          <div class="request-filters">
+            <input type="search" id="requestSearch" placeholder="Search item or centre...">
+            <select id="requestStatusFilter">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="partially funded">Partially Funded</option>
+              <option value="fulfilled">Fulfilled</option>
+            </select>
+          </div>
+          <p class="request-record-count" id="requestRecordCount">Loading requests...</p>
+          <div class="request-table-wrapper">
+            <table class="request-table">
+              <thead>
+                <tr>
+                  <th>SUPPLY ITEM</th>
+                  <th>EVACUATION CENTRE</th>
+                  <th>QUANTITY NEEDED</th>
+                  <th>PRICE PER UNIT</th>
+                  <th>ESTIMATED TOTAL COST</th>
+                  <th>QUANTITY FUNDED</th>
+                  <th>PROGRESS</th>
+                  <th>STATUS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="requestTableBody"></tbody>
+            </table>
+          </div>
+          <div id="requestEmptyState" class="request-empty-state" hidden>No supply requests found for this filter.</div>
+        </section>
+        <footer class="manager-footer">DANA — Disaster Aid Coordination and Need-Based Crowdfunding System</footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="request-modal" id="requestModal" hidden>
+    <div class="request-modal-content">
+      <div class="request-modal-header">
+        <div>
+          <h3 id="requestModalTitle">Add Supply Request</h3>
+          <p>Enter the essential supply information for one of your assigned centres.</p>
+        </div><button type="button" id="closeRequestModal" class="close-request-modal">×</button>
+      </div>
+
+      <form id="requestForm">
+        <input type="hidden" id="requestId">
+
+        <div class="request-form-grid">
+
+          <div class="full">
+            <label for="requestCentre">Evacuation Centre *</label>
+            <select id="requestCentre" required>
+              <option value="">Select evacuation centre</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="requestItemName">Supply Item Name *</label>
+            <input type="text" id="requestItemName" maxlength="120" placeholder="e.g. Drinking Water" required>
+          </div>
+
+          <div>
+            <label for="requestCategory">Category *</label>
+            <select id="requestCategory" required>
+              <option value="">Select category</option>
+              <option>Food</option>
+              <option>Baby Supplies</option>
+              <option>Water</option>
+              <option>Medical</option>
+              <option>Hygiene</option>
+              <option>Shelter</option>
+              <option>Clothing</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="requestQuantity">Quantity Needed *</label>
+            <input type="number" id="requestQuantity" min="1" step="1" required>
+          </div>
+
+          <div>
+            <label for="requestUnit">Unit (optional)</label>
+            <select id="requestUnit">
+              <option value="">Not specified</option>
+              <option value="units">Units</option>
+              <option value="packs">Packs</option>
+              <option value="boxes">Boxes</option>
+              <option value="bottles">Bottles</option>
+              <option value="cans">Cans</option>
+              <option value="bags">Bags</option>
+              <option value="kits">Kits</option>
+              <option value="tins">Tins</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="requestUnitPrice">
+              Price per Unit (RM) <span id="priceRequiredMark">*</span>
+            </label>
+            <input type="number" id="requestUnitPrice" min="0.01" step="0.01" placeholder="e.g. 3.50" required>
+          </div>
+
+          <div class="full">
+            <div id="requestCostPreview" aria-live="polite"
+              style="padding:12px 14px;background:#eef9fb;border:1px solid #d5edf1;border-radius:9px;color:#173f52;font-weight:700;">
+              Estimated Total Cost: RM 0.00
+            </div>
+
+            <!-- Hidden compatibility element for existing JavaScript -->
+            <div id="requestEstimatedCost" hidden>RM 0.00</div>
+          </div>
+
+          <div class="full">
+            <label for="requestDescription">
+              Description (optional)
+            </label>
+            <textarea id="requestDescription" rows="3" maxlength="500"
+              placeholder="Additional information about this request"></textarea>
+          </div>
+
+        </div>
+
+        <div class="request-form-actions">
+          <button type="button" id="cancelRequestButton" class="cancel-request-button">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-request-button" id="saveRequestButton">
+            Save Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script type="module" src="js/pps-manager-requests.js"></script>
+</body>
+
+</html>

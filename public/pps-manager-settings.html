@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | DANA PPS Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pps-manager.css">
+    <style>
+        .settings-content { max-width: 1100px; margin: 0 auto; }
+        .settings-intro { margin-bottom: 24px; }
+        .settings-intro .section-eyebrow { color:#079caf; font-size:10px; font-weight:800; letter-spacing:1.5px; }
+        .settings-intro h1 { color:#173f52; margin:8px 0; font-size:28px; }
+        .settings-intro p { color:#718b98; margin:0; }
+        .settings-grid { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); gap:20px; align-items:start; }
+        .settings-card { background:#fff; border:1px solid #e0edf1; border-radius:15px; padding:24px; box-shadow:0 5px 18px rgba(20,70,90,.04); margin-bottom:20px; }
+        .settings-card h2 { color:#173f52; font-size:18px; margin:0 0 6px; }
+        .settings-card > p { color:#718b98; font-size:13px; margin:0 0 20px; }
+        .settings-fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .settings-field { min-width:0; }
+        .settings-field.full { grid-column:1/-1; }
+        .settings-field label { display:block; color:#496575; font-size:12px; font-weight:700; margin-bottom:7px; }
+        .settings-value { min-height:43px; display:flex; align-items:center; padding:11px 13px; background:#f7fbfc; border:1px solid #e1edf1; border-radius:9px; color:#23495b; font-size:13px; overflow-wrap:anywhere; }
+        .settings-status { display:inline-flex; align-items:center; gap:7px; border-radius:20px; padding:6px 11px; background:#e5f8ed; color:#16804a; font-size:12px; font-weight:700; }
+        .settings-status.inactive { background:#fff1e8; color:#b45309; }
+        .settings-centre-list { display:flex; flex-direction:column; gap:10px; }
+        .settings-centre-item { border:1px solid #e3edf1; border-radius:11px; padding:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+        .settings-centre-item strong { display:block; color:#23495b; font-size:14px; }
+        .settings-centre-item small { display:block; color:#718b98; margin-top:4px; font-size:12px; }
+        .settings-centre-tag { white-space:nowrap; color:#16804a; background:#e5f8ed; border-radius:20px; padding:5px 9px; font-size:11px; font-weight:700; }
+        .settings-note { background:#eaf9fb; border:1px solid #d4f0f3; color:#317184; border-radius:10px; padding:13px 15px; font-size:12px; line-height:1.6; }
+        .settings-actions { display:flex; flex-wrap:wrap; gap:10px; }
+        .settings-logout { border:0; border-radius:9px; background:#079eae; color:#fff; padding:12px 18px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+        .settings-logout:disabled { opacity:.6; cursor:wait; }
+        #settingsMessage { margin:12px 0; font-size:13px; color:#527080; }
+        #settingsMessage.error { color:#b42318; }
+        .settings-loading { color:#718b98; font-size:13px; padding:12px 0; }
+        @media(max-width:800px) { .settings-grid { grid-template-columns:1fr; } }
+        @media(max-width:520px) { .settings-card { padding:18px; } .settings-fields { grid-template-columns:1fr; } .settings-field.full { grid-column:auto; } .settings-intro h1 { font-size:23px; } }
+    </style>
+</head>
+<body class="pps-manager-page">
+<div class="manager-layout">
+    <aside class="manager-sidebar">
+        <div class="manager-logo">DANA<span>.</span><small>PPS MANAGER</small></div>
+        <nav class="manager-navigation">
+            <p class="sidebar-label">MAIN MENU</p>
+            <a href="pps-manager-dashboard.html" class="manager-nav-link"><span>▦</span> Dashboard</a>
+            <a href="pps-manager-centre.html" class="manager-nav-link"><span>⌂</span> Centre Management</a>
+            <a href="pps-manager-requests.html" class="manager-nav-link"><span>▤</span> Supply Requests</a>
+            <a href="pps-manager-donations.html" class="manager-nav-link"><span>♡</span> Donations</a>
+            <a href="pps-manager-fulfilment.html" class="manager-nav-link"><span>⇄</span> Fulfilment Tracking</a>
+            <p class="sidebar-label">ACCOUNT</p>
+            <a href="pps-manager-settings.html" class="manager-nav-link active"><span>⚙</span> Settings</a>
+        </nav>
+        <div class="manager-sidebar-bottom">
+            <div class="manager-account">
+                <div class="manager-avatar" id="managerAvatar">M</div>
+                <div><strong id="managerName">Loading manager...</strong><small>PPS Manager</small></div>
+            </div>
+            <button class="manager-logout" id="managerLogout" type="button">Log Out</button>
+        </div>
+    </aside>
+
+    <main class="manager-main">
+        <header class="manager-topbar">
+            <div>
+                <p>DISASTER AID COORDINATION SYSTEM</p>
+                <h2>Account Settings</h2>
+            </div>
+            <div class="manager-top-actions">
+                <span class="demo-label" id="connectionLabel">CONNECTING...</span>
+                <div class="manager-top-avatar" id="managerTopAvatar">M</div>
+            </div>
+        </header>
+
+        <section class="manager-content settings-content">
+            <div class="settings-intro">
+                <p class="section-eyebrow">ACCOUNT & ACCESS</p>
+                <h1>Settings</h1>
+                <p>View your PPS Manager account information and assigned evacuation centres.</p>
+            </div>
+            <div id="settingsMessage" role="status" aria-live="polite"></div>
+
+            <div class="settings-grid">
+                <div>
+                    <section class="settings-card">
+                        <h2>Manager Profile</h2>
+                        <p>Your registered account details. These details are managed by the DANA administrator.</p>
+                        <div class="settings-fields">
+                            <div class="settings-field full"><label>Full Name</label><div class="settings-value" id="profileName">Loading...</div></div>
+                            <div class="settings-field"><label>Email Address</label><div class="settings-value" id="profileEmail">Loading...</div></div>
+                            <div class="settings-field"><label>Staff ID</label><div class="settings-value" id="profileStaffId">Loading...</div></div>
+                            <div class="settings-field"><label>State</label><div class="settings-value" id="profileState">Loading...</div></div>
+                            <div class="settings-field"><label>Account Role</label><div class="settings-value" id="profileRole">PPS Manager</div></div>
+                            <div class="settings-field full"><label>Account Status</label><div class="settings-value" id="profileStatus">Loading...</div></div>
+                        </div>
+                    </section>
+                    <section class="settings-card">
+                        <h2>Assigned Evacuation Centres</h2>
+                        <p>Only centres assigned to your manager account are shown here.</p>
+                        <div class="settings-centre-list" id="assignedCentres">
+                            <div class="settings-loading">Loading assigned centres...</div>
+                        </div>
+                    </section>
+                </div>
+
+                <div>
+                    <section class="settings-card">
+                        <h2>Account Access</h2>
+                        <p>Your access is based on the manager profile approved by the DANA administrator.</p>
+                        <div class="settings-field">
+                            <label>Verification</label>
+                            <div class="settings-value" id="verificationStatus">Loading...</div>
+                        </div>
+                        <div class="settings-field" style="margin-top:14px">
+                            <label>Signed-in Email</label>
+                            <div class="settings-value" id="authEmail">Loading...</div>
+                        </div>
+                        <div class="settings-note" style="margin-top:18px">
+                            To change your name, staff ID, state, role or centre assignments, please contact the DANA administrator. This page is read-only to protect account and centre access.
+                        </div>
+                    </section>
+                    <section class="settings-card">
+                        <h2>Account Actions</h2>
+                        <p>Sign out securely when you have finished managing your evacuation centres.</p>
+                        <div class="settings-actions">
+                            <button class="settings-logout" id="settingsLogout" type="button">Log Out</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script type="module" src="js/pps-manager-settings.js"></script>
+</body>
+</html>

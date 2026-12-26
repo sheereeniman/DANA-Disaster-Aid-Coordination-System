@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPS Managers | DANA Admin</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <a class="admin-brand" href="admin-dashboard.html">
+                DANA<span>.</span>
+                <small>ADMIN CONTROL</small>
+            </a>
+
+            <div class="admin-security-label">
+                <span class="security-dot"></span>
+                SECURE ADMIN AREA
+            </div>
+
+            <nav class="admin-navigation" aria-label="Admin navigation">
+
+                <p class="admin-nav-label">COMMAND CENTRE</p>
+
+                <a class="admin-nav-link" href="admin-dashboard.html">
+                    <span>▦</span> System Overview
+                </a>
+
+                <p class="admin-nav-label">MANAGEMENT</p>
+
+                <a class="admin-nav-link" href="admin-centres.html">
+                    <span>⌂</span> Evacuation Centres
+                </a>
+
+                <a class="admin-nav-link active" href="admin-managers.html">
+                    <span>♙</span> PPS Managers
+                </a>
+
+                <a class="admin-nav-link" href="admin-approvals.html">
+                    <span>✓</span> Centre Approvals
+                    <b id="approvalNavCount">—</b>
+                </a>
+
+                <p class="admin-nav-label">MONITORING</p>
+                <a class="admin-nav-link" href="admin-supply-requests.html"><span>▤</span> Supply Requests</a>
+
+                <a class="admin-nav-link" href="admin-donations.html">
+                    <span>♡</span> Donation Overview
+                </a>
+
+                <a class="admin-nav-link" href="admin-fulfilment.html">
+                    <span>⇄</span> Fulfilment Tracking
+                </a>
+
+                <a class="admin-nav-link" href="admin-activity.html">
+                    <span>◷</span> System Activity
+                </a>
+
+                <p class="admin-nav-label">ACCOUNT</p>
+
+                <a class="admin-nav-link" href="admin-settings.html">
+                    <span>⚙</span> Admin Settings
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+
+                <div class="admin-account">
+                    <div class="admin-avatar" id="adminAvatar">A</div>
+
+                    <div class="admin-account-copy">
+                        <strong id="adminName">Administrator</strong>
+                        <small>System Administrator</small>
+                    </div>
+                </div>
+
+                <button class="admin-logout" id="adminLogout" type="button">
+                    ↪ &nbsp; Log Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div>
+                    <p>DANA DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>PPS Managers</h2>
+                </div>
+
+                <div class="admin-top-actions">
+                    <span class="admin-control-chip">
+                        <span>◆</span> ADMIN CONTROL
+                    </span>
+
+                    <div class="admin-top-avatar" id="adminTopAvatar">A</div>
+                </div>
+
+            </header>
+
+
+            <section class="admin-content">
+
+                <!-- PAGE INTRODUCTION -->
+                <div class="admin-welcome-row">
+
+                    <div class="admin-welcome">
+
+                        <p class="admin-eyebrow">
+                            MANAGEMENT / PPS MANAGERS
+                        </p>
+
+                        <h1>PPS Manager Management</h1>
+
+                        <p>
+                            Manage manager accounts, monitor account status
+                            and assign managers to evacuation centres.
+                        </p>
+
+                    </div>
+
+                    <div class="system-status">
+                        <span class="status-pulse"></span>
+
+                        <div>
+                            <strong>ADMIN SESSION</strong>
+                            <small id="sessionStatus">Checking access...</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- ALERT -->
+                <div class="admin-alert" id="managersAlert" role="status" hidden>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="admin-section-heading">
+
+                    <div>
+                        <h2>Manager Statistics</h2>
+                        <p>Overview of registered PPS Manager accounts</p>
+                    </div>
+
+                    <span class="live-indicator">
+                        <i></i> LIVE DATA
+                    </span>
+
+                </div>
+
+
+                <div class="admin-stat-grid">
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon navy">♙</span>
+                            <span class="admin-stat-tag">TOTAL</span>
+                        </div>
+
+                        <p>Total Managers</p>
+                        <h3 id="totalManagers">—</h3>
+                        <small>Registered PPS Managers</small>
+
+                    </article>
+
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon green">✓</span>
+                            <span class="admin-stat-tag">ACTIVE</span>
+                        </div>
+
+                        <p>Active Managers</p>
+                        <h3 id="activeManagers">—</h3>
+                        <small>Currently active accounts</small>
+
+                    </article>
+
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon amber">◷</span>
+                            <span class="admin-stat-tag">PENDING</span>
+                        </div>
+
+                        <p>Pending Managers</p>
+                        <h3 id="pendingManagers">—</h3>
+                        <small>Awaiting account approval</small>
+
+                    </article>
+
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon cyan">⌂</span>
+                            <span class="admin-stat-tag">ASSIGNED</span>
+                        </div>
+
+                        <p>Assigned Managers</p>
+                        <h3 id="assignedManagers">—</h3>
+                        <small>Linked to evacuation centres</small>
+
+                    </article>
+
+                </div>
+
+
+                <!-- MANAGER DIRECTORY -->
+                <section class="admin-panel">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <span class="admin-panel-kicker">
+                                ACCOUNT DIRECTORY
+                            </span>
+
+                            <h2>Registered PPS Managers</h2>
+
+                            <p>
+                                View and manage PPS Manager accounts across DANA.
+                            </p>
+                        </div>
+
+                        <button type="button" id="addManagerBtn" class="admin-primary-btn">
+                            + Add Manager
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH AND FILTER -->
+                    <div class="admin-filter-row">
+
+                        <input type="search" id="managerSearch" placeholder="Search manager name or email..."
+                            aria-label="Search PPS managers">
+
+                        <select id="managerStatusFilter" aria-label="Filter manager status">
+
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="suspended">Suspended</option>
+
+                        </select>
+
+                        <select id="managerCentreFilter" aria-label="Filter by assigned centre">
+
+                            <option value="all">All Centres</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+                    <div class="admin-table-wrapper">
+
+                        <table class="admin-data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Manager</th>
+                                    <th>Staff ID</th>
+                                    <th>Email Address</th>
+                                    <th>Contact Number</th>
+                                    <th>Assigned Centres</th>
+                                    <th>Registration Date</th>
+                                    <th>Account Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="managersTableBody">
+
+                                <tr>
+                                    <td colspan="7">
+                                        Loading PPS Managers...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- TABLE FOOTER -->
+                    <div class="admin-table-footer">
+
+                        <span id="managersResultCount">
+                            Showing 0 managers
+                        </span>
+
+                        <div class="admin-pagination" id="managersPagination">
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="admin-footer">
+
+                    DANA — Disaster Aid Coordination and
+                    Need-Based Crowdfunding System
+
+                    <span>ADMINISTRATOR ACCESS</span>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT MANAGER MODAL -->
+    <div class="admin-modal-overlay" id="managerFormModal" hidden>
+
+        <div class="admin-modal">
+
+            <div class="admin-modal-header">
+
+                <div>
+                    <h2 id="managerModalTitle">Add PPS Manager</h2>
+
+                    <p>
+                        Enter the PPS Manager account information below.
+                    </p>
+                </div>
+
+                <button type="button" class="admin-modal-close" id="closeManagerModal" aria-label="Close modal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="managerForm">
+
+                <input type="hidden" id="managerDocumentId">
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-form-group">
+
+                        <label for="managerStaffId">
+                            Staff ID *
+                        </label>
+
+                        <input type="text" id="managerStaffId" required placeholder="Enter staff ID">
+
+                    </div>
+
+                    <div class="admin-form-group">
+
+                        <label for="managerState">
+                            State *
+                        </label>
+
+                        <input type="text" id="managerState" required placeholder="Enter state">
+
+                    </div>
+
+                    <div class="admin-form-group">
+
+                        <label for="managerName">
+                            Full Name *
+                        </label>
+
+                        <input type="text" id="managerName" required placeholder="Enter manager name">
+
+                    </div>
+
+                    <div class="admin-form-group">
+
+                        <label for="managerEmail">
+                            Email Address *
+                        </label>
+
+                        <input type="email" id="managerEmail" required placeholder="Enter email address">
+
+                    </div>
+
+                    <div class="admin-form-group">
+
+                        <label for="managerPassword">
+                            Account Password *
+                        </label>
+
+                        <input type="password" id="managerPassword" required minlength="8" autocomplete="new-password"
+                            placeholder="Create a password (minimum 8 characters)">
+
+                    </div>
+
+                    <div class="admin-form-group">
+
+                        <label for="managerPhone">
+                            Contact Number
+                        </label>
+
+                        <input type="tel" id="managerPhone" placeholder="Enter contact number">
+
+                    </div>
+
+
+                    <div class="admin-form-group admin-centre-assignment-group">
+
+                        <label>
+                            Assigned Evacuation Centres
+                        </label>
+
+                        <p class="admin-centre-help">
+                            Select one or more approved centres. A centre already assigned to another manager cannot be
+                            selected.
+                        </p>
+
+                        <div id="managerCentreOptions" class="admin-centre-checkbox-list">
+                            <p class="admin-centre-empty">Loading available centres...</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-form-group">
+
+                        <label for="managerStatus">
+                            Account Status
+                        </label>
+
+                        <select id="managerStatus">
+
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="suspended">Suspended</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-modal-actions">
+
+                    <button type="button" id="cancelManagerForm" class="admin-secondary-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="saveManagerBtn" class="admin-primary-btn">
+                        Save Manager
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- MANAGER DETAILS MODAL -->
+    <div class="admin-modal-overlay" id="managerDetailsModal" hidden>
+
+        <div class="admin-modal">
+
+            <div class="admin-modal-header">
+
+                <div>
+                    <h2>Manager Details</h2>
+                    <p>Review PPS Manager account information.</p>
+                </div>
+
+                <button type="button" class="admin-modal-close" id="closeManagerDetails" aria-label="Close modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="managerDetailsContent">
+                <!-- Details populated by JavaScript -->
+            </div>
+
+            <div class="admin-modal-actions">
+
+                <button type="button" id="closeManagerDetailsBtn" class="admin-secondary-btn">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACCOUNT STATUS CONFIRMATION -->
+    <div class="admin-modal-overlay" id="managerStatusModal" hidden>
+
+        <div class="admin-modal admin-confirm-modal">
+
+            <div class="admin-modal-header">
+
+                <div>
+                    <h2 id="managerStatusTitle">Confirm Account Action</h2>
+
+                    <p id="managerStatusMessage">
+                        Please confirm this account status change.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="admin-modal-actions">
+
+                <button type="button" id="cancelManagerStatus" class="admin-secondary-btn">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirmManagerStatus" class="admin-danger-btn">
+                    Confirm
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/admin-managers.js"></script>
+
+</body>
+
+</html>

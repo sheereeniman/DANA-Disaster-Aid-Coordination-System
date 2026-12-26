@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Activity | DANA Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="admin-dashboard.html">
+        DANA<span>.</span>
+        <small>ADMIN CONTROL</small>
+      </a>
+
+      <div class="admin-security-label">
+        <span class="security-dot"></span>
+        SECURE ADMIN AREA
+      </div>
+
+      <nav class="admin-navigation" aria-label="Admin navigation">
+        <p class="admin-nav-label">COMMAND CENTRE</p>
+        <a class="admin-nav-link" href="admin-dashboard.html"><span>▦</span> System Overview</a>
+
+        <p class="admin-nav-label">MANAGEMENT</p>
+        <a class="admin-nav-link" href="admin-centres.html"><span>⌂</span> Evacuation Centres</a>
+        <a class="admin-nav-link" href="admin-managers.html"><span>♙</span> PPS Managers</a>
+        <a class="admin-nav-link" href="admin-approvals.html"><span>✓</span> Centre Approvals <b
+            id="approvalNavCount">—</b></a>
+        <p class="admin-nav-label">MONITORING</p>
+        <a class="admin-nav-link" href="admin-supply-requests.html"><span>▤</span> Supply Requests</a>
+        <a class="admin-nav-link" href="admin-donations.html"><span>♡</span> Donation Overview</a>
+        <a class="admin-nav-link" href="admin-fulfilment.html"><span>⇄</span> Fulfilment Tracking</a>
+        <a class="admin-nav-link active" href="admin-activity.html" aria-current="page"><span>◷</span> System
+          Activity</a>
+
+        <p class="admin-nav-label">ACCOUNT</p>
+        <a class="admin-nav-link" href="admin-settings.html"><span>⚙</span> Admin Settings</a>
+      </nav>
+
+      <div class="admin-sidebar-bottom">
+        <div class="admin-account">
+          <div class="admin-avatar" id="adminAvatar">A</div>
+          <div class="admin-account-copy">
+            <strong id="adminName">Administrator</strong>
+            <small>System Administrator</small>
+          </div>
+        </div>
+        <button class="admin-logout" id="adminLogoutBtn" type="button">↪ &nbsp; Log Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+      <header class="admin-topbar">
+        <div>
+          <p>DANA DISASTER AID COORDINATION SYSTEM</p>
+          <h2>System Activity</h2>
+        </div>
+        <div class="admin-top-actions">
+          <span class="admin-control-chip"><span>◆</span> ADMIN CONTROL</span>
+          <div class="admin-top-avatar" id="adminTopAvatar">A</div>
+        </div>
+      </header>
+
+      <section class="admin-content">
+
+        <!-- PAGE INTRODUCTION -->
+        <div class="admin-welcome-row">
+          <div class="admin-welcome">
+            <p class="admin-eyebrow">MONITORING / SYSTEM ACTIVITY</p>
+            <h1>System Activity</h1>
+            <p>Review recent activity derived from DANA centre, manager and donation records.</p>
+          </div>
+          <div class="system-status">
+            <span class="status-pulse"></span>
+            <div>
+              <strong>ADMIN SESSION</strong>
+              <small id="sessionStatus">Checking access...</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-alert" id="activityAlert" role="status" hidden></div>
+
+        <!-- STATISTICS -->
+        <div class="admin-section-heading">
+          <div>
+            <h2>Activity Statistics</h2>
+            <p>Summary of activity currently available in DANA records</p>
+          </div>
+          <span class="live-indicator"><i></i> LIVE DATA</span>
+        </div>
+
+        <div class="admin-stat-grid">
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon navy">◷</span>
+              <span class="admin-stat-tag">TOTAL</span>
+            </div>
+            <p>Total Activities</p>
+            <h3 id="totalActivities">0</h3>
+            <small>Available activity entries</small>
+          </article>
+
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon cyan">♙</span>
+              <span class="admin-stat-tag">ADMIN</span>
+            </div>
+            <p>Admin Activities</p>
+            <h3 id="adminActivities">0</h3>
+            <small>Administrator-related entries</small>
+          </article>
+
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon green">⌂</span>
+              <span class="admin-stat-tag">CENTRES</span>
+            </div>
+            <p>Centre Activities</p>
+            <h3 id="centreActivities">0</h3>
+            <small>Centre-related entries</small>
+          </article>
+
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <span class="admin-stat-icon cyan">♡</span>
+              <span class="admin-stat-tag">DONATIONS</span>
+            </div>
+            <p>Donation Activities</p>
+            <h3 id="donationActivities">0</h3>
+            <small>Donation-related entries</small>
+          </article>
+        </div>
+
+        <!-- ACTIVITY LOGS -->
+        <section class="admin-panel">
+
+          <div class="admin-panel-heading">
+            <div>
+              <h2>Activity Logs</h2>
+              <p>Review recorded actions and changes made within the system.</p>
+            </div>
+          </div>
+
+          <!-- SEARCH AND FILTERS -->
+          <div class="admin-filter-row">
+
+            <div class="admin-search">
+              <input type="search" id="activitySearch" placeholder="Search activity, user or description...">
+            </div>
+
+            <select id="activityCategoryFilter">
+              <option value="all">All Categories</option>
+              <option value="admin">Admin</option>
+              <option value="centre">Centre Management</option>
+              <option value="donation">Donation</option>
+            </select>
+
+            <select id="activityDateFilter">
+              <option value="all">All Dates</option>
+              <option value="today">Today</option>
+              <option value="week">Last 7 Days</option>
+              <option value="month">Last 30 Days</option>
+            </select>
+
+          </div>
+
+          <!-- ACTIVITY TABLE -->
+          <div class="admin-table-wrapper">
+            <table class="admin-data-table">
+
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Activity</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="activityTableBody">
+                <tr>
+                  <td colspan="6" class="admin-empty-state">
+                    System activity records will appear here.
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+
+          <div class="admin-table-footer">
+            <span id="activityResultCount">0 activities</span>
+            <div class="admin-pagination" id="activityPagination"></div>
+          </div>
+
+        </section>
+
+        <!-- ACTIVITY INFORMATION -->
+        <section class="admin-panel">
+          <div class="admin-panel-heading">
+            <div>
+              <h2>Activity Data Information</h2>
+              <p>
+                This page compiles activity from available evacuation centre,
+                PPS manager and donation records. It is a derived activity view,
+                not a complete permanent audit log. Events that are not stored
+                in those source records may not appear here.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="admin-footer">
+          <span>DANA Disaster Aid Coordination System</span>
+          <span>System Activity Monitoring</span>
+        </footer>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- ACTIVITY DETAILS MODAL -->
+  <div class="admin-modal-overlay" id="activityDetailsModal" hidden>
+
+    <div class="admin-modal">
+
+      <div class="admin-modal-header">
+        <div>
+          <p class="admin-eyebrow">ACTIVITY RECORD</p>
+          <h2>Activity Details</h2>
+        </div>
+        <button type="button" class="admin-modal-close" id="closeActivityModal">×</button>
+      </div>
+
+      <div id="activityDetailsContent">
+        <!-- Activity details will be loaded here -->
+      </div>
+
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="closeActivityDetailsBtn">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="js/admin-activity.js"></script>
+
+</body>
+
+</html>

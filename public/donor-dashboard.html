@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard | DANA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                DANA<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="donor-dashboard.html" id="navDashboardLink">
+                    My Dashboard
+                </a>
+
+                <a href="evacuation-centres.html" id="navCentresLink">
+                    Evacuation Centres
+                </a>
+
+                <a href="donation-history.html" id="navHistoryLink">
+                    Donation History
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" id="navLoginLink">
+                    Log In
+                </a>
+
+                <a href="register.html" id="navRegisterLink" class="btn btn-primary">
+                    Get Started
+                </a>
+
+                <a href="profile.html" class="profile-nav-link" id="navProfileLink" title="My Profile"
+                    aria-label="My Profile" hidden>
+                    <span id="navProfileAvatar">👤</span>
+                </a>
+
+
+                <a href="#" id="navLogoutLink" class="login-link" hidden>
+                    Log Out
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- DONOR WELCOME MESSAGE -->
+        <section class="donor-welcome">
+            <span class="eyebrow">YOUR DANA DASHBOARD</span>
+            <h1>Welcome back, <span id="welcomeDonorName">Donor</span>!</h1>
+            <p>Thank you for being part of the DANA community. Your support makes a difference.</p>
+        </section>
+        <!-- DASHBOARD NEWS AND ACCOUNT -->
+        <div class="dashboard-top-row">
+
+            <!-- LATEST NEWS SLIDESHOW -->
+            <section class="dashboard-news">
+
+                <div class="news-heading">
+                    <div>
+                        <span class="eyebrow">STAY INFORMED</span>
+                        <h2>Latest News & Updates</h2>
+                        <p>Discover disaster updates and DANA relief activities.</p>
+                    </div>
+                </div>
+
+                <div class="news-slider" id="newsSlider">
+
+                    <div class="news-slide" id="newsSlide">
+                        <div class="news-content">
+                            <span class="news-category" id="newsCategory">
+                                DANA UPDATES
+                            </span>
+
+                            <h3 id="newsTitle">
+                                Loading latest updates...
+                            </h3>
+
+                            <p id="newsDescription">
+                                Stay informed about relief activities and disaster situations.
+                            </p>
+
+                            <a href="#" id="newsLink" class="btn btn-primary">
+                                Read More
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="news-controls">
+                        <button type="button" id="newsPrev" aria-label="Previous news">
+                            &#8592;
+                        </button>
+
+                        <div class="news-dots" id="newsDots"></div>
+
+                        <button type="button" id="newsNext" aria-label="Next news">
+                            &#8594;
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- DONATION OVERVIEW -->
+        <section class="dashboard-overview">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR DANA ACTIVITY</span>
+                    <h2>Donation Overview</h2>
+                    <p>See the impact of your contributions.</p>
+                </div>
+            </div>
+
+            <!-- COMPACT DONATION STATISTICS -->
+            <div class="dashboard-stats">
+
+                <div class="profile-card dashboard-stat-card">
+                    <span class="eyebrow">TOTAL DONATIONS</span>
+                    <h3 id="totalDonations">0</h3>
+                    <p>Contributions made</p>
+                </div>
+
+                <div class="profile-card dashboard-stat-card">
+                    <span class="eyebrow">TOTAL CONTRIBUTION</span>
+                    <h3 id="totalAmount">RM 0.00</h3>
+                    <p>Simulated donation value</p>
+                </div>
+
+                <div class="profile-card dashboard-stat-card">
+                    <span class="eyebrow">ITEMS DONATED</span>
+                    <h3 id="totalQuantity">0</h3>
+                    <p>Total quantity supported</p>
+                </div>
+
+            </div>
+
+            <!-- SUPPORT A COMMUNITY BANNER -->
+            <section class="support-community-banner">
+
+                <div class="support-community-content">
+                    <span class="eyebrow">MAKE A DIFFERENCE</span>
+
+                    <h2>Support a Community</h2>
+
+                    <p>
+                        Explore evacuation centres and discover
+                        their current supply needs.
+                    </p>
+
+                    <a href="evacuation-centres.html" class="btn btn-primary">
+                        Explore Centres
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- LATEST DONATION AT THE BOTTOM -->
+            <section class="latest-donation-section">
+
+                <div>
+                    <span class="eyebrow">RECENT ACTIVITY</span>
+                    <h3>Latest Donation</h3>
+                </div>
+
+                <div id="latestDonation">
+                    <p>Loading your latest donation...</p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+    </main>
+
+    <script type="module" src="js/donor-dashboard.js"></script>
+    <script type="module" src="js/nav-auth.js"></script>
+    <script type="module">
+        import { auth } from "./js/firebase.js";
+        import { onAuthStateChanged } from
+            "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+
+        const welcomeName = document.getElementById("welcomeDonorName");
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                welcomeName.textContent =
+                    user.displayName ||
+                    user.email?.split("@")[0] ||
+                    "Donor";
+            }
+        });
+    </script>
+</body>
+
+</html>

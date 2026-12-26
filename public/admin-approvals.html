@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Approvals | DANA Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <a class="admin-brand" href="admin-dashboard.html">
+                DANA<span>.</span>
+                <small>ADMIN CONTROL</small>
+            </a>
+
+            <div class="admin-security-label">
+                <span class="security-dot"></span>
+                SECURE ADMIN AREA
+            </div>
+
+            <nav class="admin-navigation" aria-label="Admin navigation">
+
+                <p class="admin-nav-label">COMMAND CENTRE</p>
+
+                <a class="admin-nav-link" href="admin-dashboard.html">
+                    <span>▦</span> System Overview
+                </a>
+
+                <p class="admin-nav-label">MANAGEMENT</p>
+
+                <a class="admin-nav-link" href="admin-centres.html">
+                    <span>⌂</span> Evacuation Centres
+                </a>
+
+                <a class="admin-nav-link" href="admin-managers.html">
+                    <span>♙</span> PPS Managers
+                </a>
+
+                <a class="admin-nav-link active" href="admin-approvals.html">
+                    <span>✓</span> Centre Approvals
+                    <b id="approvalNavCount">—</b>
+                </a>
+                <p class="admin-nav-label">MONITORING</p>
+                <a class="admin-nav-link" href="admin-supply-requests.html"><span>▤</span> Supply Requests</a>
+
+                <a class="admin-nav-link" href="admin-donations.html">
+                    <span>♡</span> Donation Overview
+                </a>
+
+                <a class="admin-nav-link" href="admin-fulfilment.html">
+                    <span>⇄</span> Fulfilment Tracking
+                </a>
+
+                <a class="admin-nav-link" href="admin-activity.html">
+                    <span>◷</span> System Activity
+                </a>
+
+                <p class="admin-nav-label">ACCOUNT</p>
+
+                <a class="admin-nav-link" href="admin-settings.html">
+                    <span>⚙</span> Admin Settings
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+
+                <div class="admin-account">
+                    <div class="admin-avatar" id="adminAvatar">A</div>
+
+                    <div class="admin-account-copy">
+                        <strong id="adminName">Administrator</strong>
+                        <small>System Administrator</small>
+                    </div>
+                </div>
+
+                <button class="admin-logout" id="adminLogout" type="button">
+                    ↪ &nbsp; Log Out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div>
+                    <p>DANA DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>Centre Approvals</h2>
+                </div>
+
+                <div class="admin-top-actions">
+                    <span class="admin-control-chip">
+                        <span>◆</span> ADMIN CONTROL
+                    </span>
+
+                    <div class="admin-top-avatar" id="adminTopAvatar">A</div>
+                </div>
+
+            </header>
+
+            <section class="admin-content">
+
+                <!-- PAGE INTRODUCTION -->
+                <div class="admin-welcome-row">
+
+                    <div class="admin-welcome">
+
+                        <p class="admin-eyebrow">
+                            MANAGEMENT / CENTRE APPROVALS
+                        </p>
+
+                        <h1>Centre Approval Management</h1>
+
+                        <p>
+                            Review and manage evacuation centre registration
+                            submissions across DANA.
+                        </p>
+
+                    </div>
+
+                    <div class="system-status">
+                        <span class="status-pulse"></span>
+
+                        <div>
+                            <strong>ADMIN SESSION</strong>
+                            <small id="sessionStatus">
+                                Checking access...
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>Centre Approval Statistics</h2>
+                        <p>Overview of evacuation centre registration submissions</p>
+                    </div>
+
+                    <span class="live-indicator">
+                        <i></i> LIVE DATA
+                    </span>
+                </div>
+
+                <div class="admin-stat-grid">
+
+                    <!-- TOTAL SUBMISSIONS -->
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon navy">▤</span>
+                            <span class="admin-stat-tag">TOTAL</span>
+                        </div>
+
+                        <p>Total Submissions</p>
+                        <h3 id="totalSubmissions">0</h3>
+                        <small>All centre applications</small>
+                    </article>
+
+                    <!-- PENDING REVIEW -->
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon amber">◷</span>
+                            <span class="admin-stat-tag">PENDING</span>
+                        </div>
+
+                        <p>Pending Review</p>
+                        <h3 id="pendingApprovals">0</h3>
+                        <small>Awaiting admin decision</small>
+                    </article>
+
+                    <!-- APPROVED -->
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon green">✓</span>
+                            <span class="admin-stat-tag">APPROVED</span>
+                        </div>
+
+                        <p>Approved</p>
+                        <h3 id="approvedSubmissions">0</h3>
+                        <small>Approved applications</small>
+                    </article>
+
+                    <!-- REJECTED -->
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span class="admin-stat-icon cyan">×</span>
+                            <span class="admin-stat-tag">REJECTED</span>
+                        </div>
+
+                        <p>Rejected</p>
+                        <h3 id="rejectedSubmissions">0</h3>
+                        <small>Rejected applications</small>
+                    </article>
+
+                </div>
+
+
+                <!-- APPROVAL QUEUE -->
+                <section class="admin-panel">
+
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Centre Registration Submissions</h2>
+                            <p>Review submitted centre information before making a decision.</p>
+                        </div>
+                    </div>
+
+                    <!-- SEARCH AND FILTERS -->
+                    <div class="admin-filter-row">
+
+                        <div class="admin-search">
+                            <input type="search" id="approvalSearch" placeholder="Search centre name or location...">
+                        </div>
+
+                        <select id="approvalStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending Review</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+
+                        <select id="approvalDateFilter">
+                            <option value="all">All Submission Dates</option>
+                            <option value="today">Today</option>
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                        </select>
+
+                    </div>
+
+                    <!-- APPROVAL TABLE -->
+                    <div class="admin-table-wrapper">
+                        <table class="admin-data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Centre Name</th>
+                                    <th>Location</th>
+                                    <th>Submitted By</th>
+                                    <th>Submission Date</th>
+                                    <th>Documents</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="approvalsTableBody">
+                                <tr>
+                                    <td colspan="7" class="admin-empty-state">
+                                        Approval submissions will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="admin-table-footer">
+                        <span id="approvalsResultCount">0 submissions</span>
+                        <div class="admin-pagination" id="approvalsPagination"></div>
+                    </div>
+
+                </section>
+
+                <!-- APPROVAL HISTORY -->
+                <section class="admin-panel">
+
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>Recent Approval Decisions</h2>
+                            <p>History of recently approved and rejected centre applications.</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrapper">
+                        <table class="admin-data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Centre Name</th>
+                                    <th>Decision</th>
+                                    <th>Reviewed By</th>
+                                    <th>Decision Date</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="approvalHistoryBody">
+                                <tr>
+                                    <td colspan="5" class="admin-empty-state">
+                                        Approval history will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </section>
+
+                <footer class="admin-footer">
+                    <span>DANA Disaster Aid Coordination System</span>
+                    <span>Centre Approval Management</span>
+                </footer>
+
+            </section>
+        </main>
+    </div>
+
+
+
+    <!-- REVIEW SUBMISSION MODAL -->
+    <div class="admin-modal-overlay" id="approvalReviewModal" hidden>
+
+        <div class="admin-modal">
+
+            <div class="admin-modal-header">
+
+                <div>
+                    <p class="admin-eyebrow">CENTRE APPLICATION</p>
+                    <h2>Review Submission</h2>
+                    <p>Review the centre registration information below.</p>
+                </div>
+
+                <button type="button" class="admin-modal-close" id="closeApprovalModal" aria-label="Close modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="approvalDetailsContent">
+                <!-- Submission details will be loaded here -->
+            </div>
+
+            <div class="admin-modal-actions">
+
+                <button type="button" id="closeApprovalDetailsBtn" class="admin-secondary-btn">
+                    Close
+                </button>
+
+                <button type="button" class="admin-btn-secondary" id="rejectApprovalBtn">
+                    Reject Application
+                </button>
+
+                <button type="button" class="admin-btn-primary" id="approveApprovalBtn">
+                    Approve Centre
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REJECTION REASON MODAL -->
+    <div class="admin-modal-overlay" id="rejectionReasonModal" hidden>
+        <div class="admin-modal">
+            <div class="admin-modal-content">
+
+                <div class="admin-modal-header">
+                    <div>
+                        <p class="admin-eyebrow">APPLICATION DECISION</p>
+                        <h2>Reject Application</h2>
+                    </div>
+                    <button type="button" class="admin-modal-close" id="closeRejectionModal">×</button>
+                </div>
+
+                <form id="rejectionReasonForm">
+
+                    <div class="admin-form-group">
+                        <label for="rejectionReason">Reason for Rejection</label>
+                        <textarea id="rejectionReason" name="rejectionReason" rows="4"
+                            placeholder="Explain why this centre application is being rejected..." required></textarea>
+                    </div>
+
+                    <div class="admin-modal-actions">
+                        <button type="button" class="admin-btn-secondary" id="cancelRejectionBtn">
+                            Cancel
+                        </button>
+                        <button type="submit" class="admin-btn-danger" id="confirmRejectionBtn">
+                            Confirm Rejection
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/admin-approvals.js"></script>
+
+</body>
+
+</html>

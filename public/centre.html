@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Centre Details | DANA</title>
+
+    <meta name="description" content="Explore evacuation centre needs and support disaster relief through DANA.">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            DANA<span>.</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="donor-dashboard.html" id="navDashboardLink">
+                My Dashboard
+            </a>
+
+            <a href="evacuation-centres.html" id="navCentresLink">
+                Evacuation Centres
+            </a>
+
+            <a href="donation-history.html" id="navHistoryLink">
+                Donation History
+            </a>
+
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html" id="navLoginLink">
+                Log In
+            </a>
+
+            <a href="register.html" id="navRegisterLink" class="btn btn-primary">
+                Get Started
+            </a>
+
+            <a href="profile.html" class="profile-nav-link" id="navProfileLink" title="My Profile"
+                aria-label="My Profile" hidden>
+                <span id="navProfileAvatar">👤</span>
+            </a>
+
+            <a href="#" id="navLogoutLink" class="login-link" hidden>
+                Log Out
+            </a>
+        </div>
+    </header>
+
+
+    <main class="centre-details-page">
+
+
+        <section class="centre-details-header">
+
+            <a href="evacuation-centres.html" class="card-link">
+                ← Back to Evacuation Centres
+            </a>
+
+            <span class="eyebrow">
+                DISASTER RELIEF • CENTRE DETAILS
+            </span>
+
+            <div class="centre-overview-row">
+
+                <div class="centre-title-block">
+                    <h1 id="centreName">
+                        Loading centre...
+                    </h1>
+
+                    <p id="centreDistrict">
+                        Retrieving centre information...
+                    </p>
+
+                    <a href="#needsGrid" class="btn btn-primary centre-quick-action">
+                        View Supplies Needed ↓
+                    </a>
+                </div>
+
+                <div class="centre-stats" id="centreStats">
+
+                    <div>
+                        <strong id="victimCount">—</strong>
+                        <span>Victims</span>
+                    </div>
+
+                    <div>
+                        <strong id="familyCount">—</strong>
+                        <span>Families</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="centre-needs-section">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="eyebrow">ITEMISED REQUESTS</span>
+
+                    <h2>What this centre needs</h2>
+
+                    <p>
+                        Explore the essential supplies requested
+                        by this evacuation centre.
+                    </p>
+                </div>
+
+                <span class="live-label">
+                    <span class="status-dot"></span>
+                    Live updates
+                </span>
+
+            </div>
+
+
+            <div class="centre-grid" id="needsGrid">
+
+                <p class="loading-message">
+                    Loading supply requests...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            DANA<span>.</span>
+        </a>
+
+        <p>
+            Disaster Aid Coordination and Need-Based Crowdfunding System.
+        </p>
+
+        <span>© 2026 DANA. All rights reserved.</span>
+
+    </footer>
+
+
+    <script type="module" src="js/centre.js"></script>
+    <script type="module" src="js/nav-auth.js"></script>
+
+</body>
+
+</html>

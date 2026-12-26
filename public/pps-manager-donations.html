@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donation Management | DANA PPS Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pps-manager.css">
+    <style>
+        .manager-assignment-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #fff;
+            border: 1px solid #dce9ee;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin: 0 0 26px;
+            box-shadow: 0 5px 18px rgba(20, 70, 90, .04);
+        }
+
+        .assignment-banner-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .assignment-banner-eyebrow {
+            color: #079caf;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .assignment-banner-copy strong {
+            color: #173f52;
+            font-size: 15px;
+        }
+
+        .assignment-banner-copy small {
+            color: #718b98;
+            font-size: 12px;
+        }
+
+        .assignment-centre-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #31566a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .assignment-centre-control select {
+            min-width: 220px;
+            padding: 11px 34px 11px 13px;
+            border: 1px solid #d6e5eb;
+            border-radius: 9px;
+            background: #fff;
+            color: #31566a;
+            font: inherit;
+        }
+
+        @media (max-width:650px) {
+            .manager-assignment-banner {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .assignment-centre-control {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .assignment-centre-control select {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="pps-manager-page">
+
+    <div class="manager-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="manager-sidebar">
+
+            <div class="manager-logo">
+                DANA<span>.</span>
+                <small>PPS MANAGER</small>
+            </div>
+
+            <nav class="manager-navigation">
+
+                <p class="sidebar-label">MAIN MENU</p>
+
+                <a href="pps-manager-dashboard.html" class="manager-nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="pps-manager-centre.html" class="manager-nav-link">
+                    <span>⌂</span> Centre Management
+                </a>
+
+                <a href="pps-manager-requests.html" class="manager-nav-link">
+                    <span>▤</span> Supply Requests
+                </a>
+
+                <a href="pps-manager-donations.html" class="manager-nav-link active">
+                    <span>♡</span> Donations
+                </a>
+
+                <a href="pps-manager-fulfilment.html" class="manager-nav-link">
+                    <span>⇄</span> Fulfilment Tracking
+                </a>
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a href="pps-manager-settings.html" class="manager-nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+            <div class="manager-sidebar-bottom">
+
+                <div class="manager-account">
+                    <div class="manager-avatar" id="managerAvatar">M</div>
+
+                    <div>
+                        <strong id="managerName">Loading manager...</strong>
+                        <small>PPS Manager</small>
+                    </div>
+                </div>
+
+                <button class="manager-logout" id="managerLogout" type="button">
+                    Log Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="manager-main">
+
+            <header class="manager-topbar">
+
+                <div>
+                    <p>DISASTER AID COORDINATION SYSTEM</p>
+                    <h2>Donation Management</h2>
+                </div>
+
+                <div class="manager-top-actions">
+                    <span class="demo-label" id="connectionLabel">CONNECTING...</span>
+                    <div class="manager-top-avatar" id="managerTopAvatar">M</div>
+                </div>
+
+            </header>
+
+
+            <section class="manager-content">
+                <div id="donationPageMessage" role="status" aria-live="polite"></div>
+
+                <!-- INTRODUCTION -->
+                <div class="manager-welcome">
+
+                    <p class="section-eyebrow">
+                        DONATION MONITORING
+                    </p>
+
+                    <h1>Incoming Donations</h1>
+
+                    <p>
+                        Review and verify donor contributions received
+                        for your evacuation centre.
+                    </p>
+
+                </div>
+
+                <section class="manager-assignment-banner manager-centre-highlight"
+                    aria-label="Currently selected evacuation centre">
+
+                    <div class="assignment-banner-copy">
+                        <span class="assignment-banner-eyebrow">CURRENTLY MANAGING</span>
+
+                        <h2 id="assignedCentreName">Loading centre...</h2>
+
+                        <strong id="assignedCentreCount">Loading assigned centres...</strong>
+
+                        <small id="assignedCentreSummary">
+                            Loading centre information...
+                        </small>
+                    </div>
+
+                    <label class="assignment-centre-control" for="donationCentreFilter">
+                        <span>View centre</span>
+
+                        <select id="donationCentreFilter" aria-label="Filter donations by evacuation centre">
+                            <option value="all">All Assigned Centres</option>
+                        </select>
+                    </label>
+
+                </section>
+                <div class="manager-stat-grid donation-stat-grid">
+
+                    <article class="manager-stat-card">
+                        <div class="stat-icon donations-icon">♡</div>
+                        <p>Total Donations</p>
+                        <h2 id="totalDonations">—</h2>
+                        <small>Received contributions</small>
+                    </article>
+
+                    <article class="manager-stat-card">
+                        <div class="stat-icon requests-icon">◷</div>
+                        <p>Pending Verification</p>
+                        <h2 id="pendingVerification">—</h2>
+                        <small>Awaiting manager review</small>
+                    </article>
+
+                    <article class="manager-stat-card">
+                        <div class="stat-icon families-icon">✓</div>
+                        <p>Verified Donations</p>
+                        <h2 id="verifiedDonations">—</h2>
+                        <small>Reviewed by manager</small>
+                    </article>
+
+                    <article class="manager-stat-card">
+                        <div class="stat-icon victims-icon">RM</div>
+                        <p>Total Contributions</p>
+                        <h2 id="totalContributions">—</h2>
+                        <small>Simulated contributions</small>
+                    </article>
+
+                </div>
+
+
+                <!-- DONATION TABLE -->
+                <section class="manager-panel donation-management-panel">
+
+                    <div class="donation-toolbar">
+
+                        <div>
+                            <h3>All Donations</h3>
+                            <p>Review donor contributions and verification status.</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SEARCH AND FILTER -->
+                    <div class="donation-filters">
+
+                        <input type="search" id="donationSearch" placeholder="Search donor or donated item...">
+
+                        <select id="donationVerificationFilter">
+                            <option value="all">All Verification Status</option>
+                            <option value="pending">Pending Verification</option>
+                            <option value="verified">Verified</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+                    <div class="donation-table-wrapper">
+
+                        <table class="donation-table">
+
+                            <thead>
+                                <tr>
+                                    <th>DONOR</th>
+                                    <th>SUPPLY ITEM</th>
+                                    <th>QUANTITY</th>
+                                    <th>CONTRIBUTION</th>
+                                    <th>VERIFICATION</th>
+                                    <th>FULFILMENT</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="donationTableBody">
+                                <!-- Firebase donation records load here -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="donationEmptyState" class="request-empty-state" hidden>
+                        No donations found.
+                    </div>
+
+                </section>
+
+
+                <footer class="manager-footer">
+                    DANA — Disaster Aid Coordination and
+                    Need-Based Crowdfunding System
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- DONATION DETAILS MODAL -->
+    <div class="donation-modal" id="donationModal" hidden>
+
+        <div class="donation-modal-content">
+
+            <div class="donation-modal-header">
+
+                <div>
+                    <h3>Donation Details</h3>
+                    <p>Review this contribution before verification.</p>
+                </div>
+
+                <button type="button" id="closeDonationModal" class="close-request-modal">
+                    ×
+                </button>
+
+            </div>
+
+            <div id="donationDetailsContent">
+                <!-- Donation details load here -->
+            </div>
+
+            <div class="donation-modal-actions">
+
+                <button type="button" id="closeDonationDetails" class="cancel-request-button">
+                    Close
+                </button>
+
+                <button type="button" id="verifyDonationButton" class="verify-donation-button">
+                    Verify Donation
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script type="module" src="js/pps-manager-donations.js"></script>
+
+</body>
+
+</html>

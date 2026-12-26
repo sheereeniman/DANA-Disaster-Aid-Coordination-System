@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evacuation Centres | DANA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="donor-dashboard.html" class="logo">
+                DANA<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="donor-dashboard.html" id="navDashboardLink" hidden>
+                    My Dashboard
+                </a>
+
+                <a href="evacuation-centres.html" id="navCentresLink" hidden>
+                    Evacuation Centres
+                </a>
+
+                <a href="donation-history.html" id="navHistoryLink" hidden>
+                    Donation History
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" id="navLoginLink">Log In</a>
+
+                <a href="register.html" id="navRegisterLink" class="btn btn-primary">
+                    Get Started
+                </a>
+
+                <a href="profile.html" class="profile-nav-link" id="navProfileLink" title="My Profile"
+                    aria-label="My Profile" hidden>
+                    <span id="navProfileAvatar">👤</span>
+                </a>
+
+                <a href="#" id="navLogoutLink" class="login-link" hidden>
+                    Log Out
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="dashboard-container evacuation-page">
+        <section class="dashboard-centres">
+
+            <div class="news-heading centre-heading-row">
+
+                <div class="centre-heading-text">
+                    <span class="eyebrow">CURRENT RELIEF CENTRES</span>
+                    <h2>Support a Community</h2>
+                    <p>Choose a centre and help provide the supplies families need.</p>
+                </div>
+
+                <div class="centre-search-filter">
+
+                    <div class="centre-search-box">
+                        <span>⌕</span>
+                        <input type="search" id="centreSearchInput" placeholder="Search centre or district..."
+                            aria-label="Search by centre name or district">
+                    </div>
+
+                    <select id="centreDistrictFilter" aria-label="Filter by district">
+                        <option value="all">All Districts</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="centre-grid" id="dashboardCentreGrid">
+                <p>Loading evacuation centres...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/evacuation-centres.js"></script>
+    <script type="module" src="js/nav-auth.js"></script>
+
+</body>
+
+</html>
